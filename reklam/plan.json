@@ -45,6 +45,18 @@
       "bitis": "2026-11-30",
       "yas_min": 18,
       "yas_max": 44,
+      "durum": "durdur"
+    },
+    {
+      "ad": "ios-yol-1",
+      "medya_id": "18105457997185662",
+      "hedef": "app_store",
+      "link": "https://kilinccan.github.io/hal/?k=yol1",
+      "gunluk_tl": 80,
+      "baslangic": "2026-11-29",
+      "bitis": "2026-11-29",
+      "yas_min": 18,
+      "yas_max": 44,
       "durum": "aktif"
     }
   ]
