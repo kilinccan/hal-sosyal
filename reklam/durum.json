@@ -70,7 +70,7 @@
       "creative": "1577815477483035",
       "reklam": "120251010228280176",
       "durum_meta": "ACTIVE",
-      "harcama_tl": 150.85
+      "harcama_tl": 151.57
     },
     "ios-saat-0207": {
       "plan": {
@@ -102,15 +102,34 @@
         "ilgi": null,
         "gunluk_tl": 80,
         "bitis": "2026-11-30",
-        "durum": "aktif"
+        "durum": "durdur"
       },
       "medya": "18066623687528045",
       "kampanya": "120251022628620176",
       "adset": "120251022628790176",
       "creative": "1174397545121113",
       "reklam": "120251022629920176",
-      "durum_meta": "ACTIVE",
+      "durum_meta": "PAUSED",
       "harcama_tl": 0.0
+    },
+    "ios-yol-1": {
+      "plan": {
+        "medya_id": "18105457997185662",
+        "kuyruk": null,
+        "hedef": "app_store",
+        "baslangic": "2026-11-29",
+        "link": "https://kilinccan.github.io/hal/?k=yol1",
+        "ilgi": null,
+        "gunluk_tl": 80,
+        "bitis": "2026-11-29",
+        "durum": "aktif"
+      },
+      "medya": "18105457997185662",
+      "kampanya": "120251035644970176",
+      "adset": "120251035645110176",
+      "creative": "1964288144536989",
+      "reklam": "120251035647460176",
+      "durum_meta": "ACTIVE"
     }
   }
 }

@@ -1,8 +1,11 @@
 ad | durum | harcama TL | erişim | link tıklaması | profil ziyareti | takip | kaydetme
 lansman-sarj-indir | PAUSED | 0.00 | - | - | - | - | -
 lansman-sarj-site | PAUSED | 0.64 | 23 | - | - | - | -
-ios-mesaj-gorundu | ACTIVE | 150.85 | 3387 | 187 | - | - | -
+ios-mesaj-gorundu | ACTIVE | 151.57 | 3387 | 187 | - | - | -
 ios-saat-0207 | PAUSED | 0.00 | - | - | - | - | -
 takip-gece3 | ACTIVE | 0.00 | - | - | - | - | -
-hesap toplam harcama 160.28 / 500 TL
-plan geçerli: 4 reklam
+hesap toplam harcama 161.00 / 500 TL
+plan geçerli: 5 reklam
+takip-gece3: PAUSED
+ios-yol-1: oluşturuluyor (PAUSED)
+ios-yol-1: ACTIVE
