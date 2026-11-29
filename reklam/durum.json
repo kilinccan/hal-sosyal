@@ -62,15 +62,15 @@
         "ilgi": null,
         "gunluk_tl": 80,
         "bitis": "2026-11-28",
-        "durum": "aktif"
+        "durum": "durdur"
       },
       "medya": "18129606712808148",
       "kampanya": "120251010226280176",
       "adset": "120251010226650176",
       "creative": "1577815477483035",
       "reklam": "120251010228280176",
-      "durum_meta": "ACTIVE",
-      "harcama_tl": 151.57
+      "durum_meta": "PAUSED",
+      "harcama_tl": 158.79
     },
     "ios-saat-0207": {
       "plan": {
@@ -129,7 +129,8 @@
       "adset": "120251035645110176",
       "creative": "1964288144536989",
       "reklam": "120251035647460176",
-      "durum_meta": "ACTIVE"
+      "durum_meta": "ACTIVE",
+      "harcama_tl": 36.86
     }
   }
 }
