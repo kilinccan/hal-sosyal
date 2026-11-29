@@ -1,3 +1,5 @@
+2026-11-29 · Rapor bayat (28 Kas 12:15Z; 19 takipçi, 7g erişim 14.978, 165 profil ziyareti). 29 Kas-1 Ara kuyruğu --kuru geçti. Reklam: 161/500 TL (+Owner ~213); ios-mesaj-gorundu bitti, plan 'durdur' yapıldı; ios-yol-1 (29 Kas 80 TL, animasyon yol-1) Owner deneme kararı, medya_id raporda henüz yok, yarınki raporda oranı doğrula. Denetim 1. tur: 4 ONAY / 3 RET + plan RET → 1 Ara 11:00 hikâye, 13:00 carousel-kaygi (13:00 carousel izni yok, kartlarda künye eksik), 21:00 gece-8 (bitiş kartı 'her akşam' vaadi) kuyruktan çıkarıldı (1 Ara 11:00 hikâye: bitiş kartı 'yarın 21:00' aynı gün 21:00 için yanlış). 2. tur: 3 silme + plan 4/4 ONAY.
+CEO: paket gerekli: 1 Ara 11:00/13:00/21:00 boş (gece-8 için 'her akşam' vaatsiz bitiş kartı, carousel-kaygi için künyeli kartlar). Gece 6/7 bitiş kartları hâlâ 'yakında App Store'da'.
 2026-11-28 · 20:00 CEO (Owner): animasyon denemesi yol-1 (Ankebût 29:69, ışıklı patika) elle yayınlandı, medya 18105457997185662. Ölçüt: Görüldü (13 kaydet/8 paylaşım). Tutarsa düzeltmeler: ilk sahne yol gerçekten karanlık, figür ışıklı, huzmeler yumuşak. Üretici hal-sosyal-v2/uret/sinema/yol.*.
 2026-11-28 · 13:40 CEO (Owner: video paylaş): boş 28 Kas 13:00'e HÂL anları 4 Taslaklar (27 Kas denetim ONAY; 7 Ara 13:00 ile 9 gün arayla) kondu, elle tetiklendi.
 2026-11-28 · Rapor bayat (27 Kas 13:02Z; 17 takipçi, 7g erişim 14.363, 161 profil ziyareti; en iyi 24 Kas 18:52 Gece 2 1.134 erişim/10 kaydet). 28-30 Kas 9 dilim --kuru geçti; reklam: 92,69/500 TL, plan değişmedi.
@@ -56,10 +58,3 @@ OWNER: Yeni seri formatı denemede; 30 Kas ve 1 Ara 13:00 tekrar videoları yeni
 2026-11-21 · Denetim: 1. tur 13 ONAY/2 RET (aynı gün tekrar), düzeltme sonrası 2/2 ONAY. OWNER: yeni sesli video üretimi gerekli (havuz dar).
 2026-11-22 · Rapor 01:20: 1.714 erişim / 7 profil ziyareti / 3 takipçi; kazanan Reels 1.339 erişim, 21 kaydetme. Darboğaz: izleyen profile geçmiyor.
 2026-11-22 · 22 Kas-6 Ara tüm altyazılara dönüşümlü takip çağrısı (2. satır, 3 varyant). Yeni altyazıda da 2. satıra takip çağrısı koy.
-2026-11-22 · 30 Kas-6 Ara 13:00 sesli Reels ile, 29 Kas/1/3/5/6 Ara 21:00 boşlukları onaylı carousel'larla dolduruldu (kuru geçti).
-OWNER: Bio (kopyala): "Bugün nasılsın? Hâline uygun bir ayet, her gün 🌱 / Kaydet, sevdiğine gönder / Reklamsız · Veri toplamaz / Yakında App Store'da" (/ = satır).
-OWNER: 21 Kas 19:54 Reels'i profilde sabitle; 20:35 Reels'teki 1 yoruma cevap ver; 11:00/18:00 hikâyelerini "Ayetler" öne çıkanına ekle.
-2026-11-21 · Son rapor: 3 gönderi; kazanan Reels "Bugün nasılsın" erişim 1193, kaydetme 21, paylaşım 5 (diğer reel 356/1, feed 1/0) · hesap 2 takipçi, 7 gün erişim 1688.
-2026-11-21 · Kuyruk 22-25 Kas dolu, hepsi --kuru geçti; kazanan 22 Kas 11:00 hikâyeye taşınmış durumda.
-2026-11-21 · 24 Kas 21:00 reel (Bugün nasılsın, 3 gün önceki tekrar) → 3-yakinim reel yapıldı.
-OWNER: Profil bio'da "Yakında App Store'da" var; Apple onayı gelince bildir, "App Store'da"ya çevirelim. Kazanan biçim sesli Reels; kaydet/gönder kancası işe yarıyor.
