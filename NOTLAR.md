@@ -62,3 +62,4 @@ OWNER: Yeni seri formatı denemede; 30 Kas ve 1 Ara 13:00 tekrar videoları yeni
 2026-11-22 · Rapor 01:20: 1.714 erişim / 7 profil ziyareti / 3 takipçi; kazanan Reels 1.339 erişim, 21 kaydetme. Darboğaz: izleyen profile geçmiyor.
 2026-11-22 · 22 Kas-6 Ara tüm altyazılara dönüşümlü takip çağrısı (2. satır, 3 varyant). Yeni altyazıda da 2. satıra takip çağrısı koy.
 - 29 Kas 20:00: kalp-1 animasyon (Ra'd 13:28) yayında, medya 18140399872637638. Yedek: tohum-1 (Âl-i İmrân 3:139) scratchpad/anim, kuyrukta değil. Üretici `hal-sosyal-v2/uret/sinema/animasyon.mjs --sahne yol|kalp|tohum` (commit'siz).
+- 30 Kas 21:00: kapi-1 animasyon (Kâf 50:16) yayında, medya 18130874255514814 (Owner: akşamın tek Reels'i; 1 Ara reklam adayı, kalp-1 ile kıyas).
