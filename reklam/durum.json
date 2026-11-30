@@ -122,15 +122,15 @@
         "ilgi": null,
         "gunluk_tl": 80,
         "bitis": "2026-11-29",
-        "durum": "aktif"
+        "durum": "durdur"
       },
       "medya": "18105457997185662",
       "kampanya": "120251035644970176",
       "adset": "120251035645110176",
       "creative": "1964288144536989",
       "reklam": "120251035647460176",
-      "durum_meta": "ACTIVE",
-      "harcama_tl": 36.86
+      "durum_meta": "PAUSED",
+      "harcama_tl": 78.57
     }
   }
 }
