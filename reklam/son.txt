@@ -4,7 +4,8 @@ lansman-sarj-site | PAUSED | 0.64 | 23 | - | - | - | -
 ios-mesaj-gorundu | PAUSED | 158.79 | 3580 | 199 | - | - | -
 ios-saat-0207 | PAUSED | 0.00 | - | - | - | - | -
 takip-gece3 | PAUSED | 0.00 | - | - | - | - | -
-ios-yol-1 | ACTIVE | 78.57 | 1588 | 71 | - | - | 1
-hesap toplam harcama 246.79 / 500 TL
-plan geçerli: 5 reklam
-ios-yol-1: PAUSED
+ios-yol-1 | PAUSED | 78.57 | 1588 | 71 | - | - | 1
+hesap bu ay harcama 0.00 / 500 TL
+plan geçerli: 7 reklam
+ios-mesaj-2: oluşturuluyor (PAUSED)
+::error:: HTTP 400 act_***/adsets: code=100 Invalid parameter | subcode=1885272 | Bütçe Çok Düşük | alan=daily_budget
