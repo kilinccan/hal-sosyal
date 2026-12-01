@@ -27,12 +27,12 @@ class DogrulaTest(unittest.TestCase):
 
     def test_butce_asimi_planli(self):
         with self.assertRaisesRegex(reklam.Hata, "bütçe"):
-            kontrol([oge(gunluk_tl=90, bitis="2099-01-07")])
+            kontrol([oge(gunluk_tl=90, bitis="2099-01-07")], harcanan=reklam.BUTCE_TL - 700)  # 630*1.25 > 700
 
     def test_butce_asim_payi_ve_harcanan(self):
-        kontrol([oge()], harcanan=250)  # 250 + 200*1.25 = 500
+        kontrol([oge()], harcanan=reklam.BUTCE_TL - 250)  # kalan 200*1.25 = 250
         with self.assertRaisesRegex(reklam.Hata, "bütçe"):
-            kontrol([oge()], harcanan=251)
+            kontrol([oge()], harcanan=reklam.BUTCE_TL - 249)
 
     def test_gunluk_toplam_asimi(self):
         kontrol([oge(), oge(ad="ikinci-1", medya_id="9")])  # 100 TL sınırda

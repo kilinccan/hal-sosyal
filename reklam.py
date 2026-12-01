@@ -9,7 +9,7 @@ VERI = Path(os.environ.get("VERI_KOKU") or Path(__file__).resolve().parent)
 PLAN, DURUM = VERI / "reklam" / "plan.json", VERI / "reklam" / "durum.json"
 ISTANBUL = timezone(timedelta(hours=3))
 
-BUTCE_TL = float(os.environ.get("BUTCE_TL", "500"))
+BUTCE_TL = float(os.environ.get("BUTCE_TL", "1000"))
 GUNLUK_TOPLAM_TL, TEK_REKLAM_GUN = 100, 7
 ASIM_PAYI = 1.25  # Meta günlük bütçeyi %25'e kadar aşabilir
 
