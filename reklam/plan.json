@@ -58,6 +58,30 @@
       "yas_min": 18,
       "yas_max": 44,
       "durum": "durdur"
+    },
+    {
+      "ad": "ios-mesaj-2",
+      "medya_id": "18129606712808148",
+      "hedef": "app_store",
+      "link": "https://kilinccan.github.io/hal/?k=ios3",
+      "gunluk_tl": 50,
+      "baslangic": "2026-12-02",
+      "bitis": "2026-12-05",
+      "yas_min": 18,
+      "yas_max": 44,
+      "durum": "aktif"
+    },
+    {
+      "ad": "ios-kapi-1",
+      "medya_id": "18130874255514814",
+      "hedef": "app_store",
+      "link": "https://kilinccan.github.io/hal/?k=kapi1",
+      "gunluk_tl": 50,
+      "baslangic": "2026-12-02",
+      "bitis": "2026-12-05",
+      "yas_min": 18,
+      "yas_max": 44,
+      "durum": "aktif"
     }
   ]
 }
