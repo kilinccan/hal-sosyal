@@ -9,7 +9,7 @@ VERI = Path(os.environ.get("VERI_KOKU") or Path(__file__).resolve().parent)
 PLAN, DURUM = VERI / "reklam" / "plan.json", VERI / "reklam" / "durum.json"
 ISTANBUL = timezone(timedelta(hours=3))
 
-BUTCE_TL = float(os.environ.get("BUTCE_TL", "1000"))
+BUTCE_TL = float(os.environ.get("BUTCE_TL", "500"))
 GUNLUK_TOPLAM_TL, TEK_REKLAM_GUN = 100, 7
 ASIM_PAYI = 1.25  # Meta günlük bütçeyi %25'e kadar aşabilir
 
@@ -330,12 +330,12 @@ def eylem(satir, anahtarlar):
 
 
 def hesap_harcamasi(ctx):
-    veri = ctx["al"](f"act_{ctx['hesap']}/insights?fields=spend&date_preset=maximum").get("data", [])
+    veri = ctx["al"](f"act_{ctx['hesap']}/insights?fields=spend&date_preset=this_month").get("data", [])
     return float(veri[0].get("spend", 0)) if veri else 0.0
 
 
 def rapor(durum, ctx, kaydet):
-    """Hesabın toplam harcamasını (sınırın tek kaynağı) döndürür; reklam başına satırlar bilgi amaçlı."""
+    """Hesabın bu ayki harcamasını (sınırın tek kaynağı; Meta hesap sınırı da her ayın 1.inde sıfırlanır) döndürür; reklam başına satırlar bilgi amaçlı."""
     print("ad | durum | harcama TL | erişim | link tıklaması | profil ziyareti | takip | kaydetme")
     for ad, k in durum["reklamlar"].items():
         if "reklam" not in k:
@@ -346,7 +346,7 @@ def rapor(durum, ctx, kaydet):
         print(" | ".join(str(x) for x in (ad, k.get("durum_meta"), f"{k['harcama_tl']:.2f}", s.get("reach", "-"),
               eylem(s, EYLEMLER["tiklama"]), eylem(s, EYLEMLER["profil"]), eylem(s, EYLEMLER["takip"]), eylem(s, EYLEMLER["kaydetme"]))))
     toplam = hesap_harcamasi(ctx)
-    print(f"hesap toplam harcama {toplam:.2f} / {BUTCE_TL:g} TL")
+    print(f"hesap bu ay harcama {toplam:.2f} / {BUTCE_TL:g} TL")
     kaydet()
     return toplam
 
