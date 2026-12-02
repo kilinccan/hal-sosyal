@@ -133,9 +133,42 @@
       "harcama_tl": 78.57
     },
     "ios-mesaj-2": {
-      "plan": {},
+      "plan": {
+        "medya_id": "18129606712808148",
+        "kuyruk": null,
+        "hedef": "app_store",
+        "baslangic": "2026-12-02",
+        "link": "https://kilinccan.github.io/hal/?k=ios3",
+        "ilgi": null,
+        "gunluk_tl": 80,
+        "bitis": "2026-12-03",
+        "durum": "aktif"
+      },
       "medya": "18129606712808148",
-      "kampanya": "120251078237740176"
+      "kampanya": "120251078237740176",
+      "adset": "120251081173130176",
+      "creative": "4123244284647941",
+      "reklam": "120251081177450176",
+      "durum_meta": "ACTIVE"
+    },
+    "ios-kapi-1": {
+      "plan": {
+        "medya_id": "18130874255514814",
+        "kuyruk": null,
+        "hedef": "app_store",
+        "baslangic": "2026-12-04",
+        "link": "https://kilinccan.github.io/hal/?k=kapi1",
+        "ilgi": null,
+        "gunluk_tl": 80,
+        "bitis": "2026-12-05",
+        "durum": "aktif"
+      },
+      "medya": "18130874255514814",
+      "kampanya": "120251081179260176",
+      "adset": "120251081179500176",
+      "creative": "2142962489658643",
+      "reklam": "120251081181170176",
+      "durum_meta": "ACTIVE"
     }
   }
 }

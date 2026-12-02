@@ -8,4 +8,6 @@ ios-yol-1 | PAUSED | 78.57 | 1588 | 71 | - | - | 1
 hesap bu ay harcama 0.00 / 500 TL
 plan geçerli: 7 reklam
 ios-mesaj-2: oluşturuluyor (PAUSED)
-::error:: HTTP 400 act_***/adsets: code=100 Invalid parameter | subcode=1885272 | Bütçe Çok Düşük | alan=daily_budget
+ios-mesaj-2: ACTIVE
+ios-kapi-1: oluşturuluyor (PAUSED)
+ios-kapi-1: ACTIVE
