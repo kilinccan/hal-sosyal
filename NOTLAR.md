@@ -1,3 +1,4 @@
+2026-12-02 · 09:10 CEO (Owner: kaydır): 4-5 Ara reklamı Kapı (%0,68) yerine Kalp-1'e (18140399872637638, 1.214 erişim/18 kaydet/5 paylaşım) taşındı: ios-kapi-1 durdur, ios-kalp-1 aynı tarih/bütçe (80 TL, ?k=kalp1). Toplam bütçe değişmedi. --kuru geçti.
 2026-12-02 · Rapor 1 Ara 21:54Z: 31 takipçi, 7g erişim 11.907, 83 profil ziyareti; son 3 gün en iyi Reels 29 Kas kalp-1 (~%1,9), gemi-1 %1,05, kapi-1 %0,68. Reklam: ay harcaması 0/500; ios-mesaj-2 50 TL için Meta 'Bütçe Çok Düşük' (1885272) verdi.
 Değişiklik: reklam 50→80 TL/gün, günlük toplam ≤100 için ardışık: ios-mesaj-2 2-3 Ara, ios-kapi-1 4-5 Ara (320×1,25=400 ≤500, --kuru geçti); 2 Ara 11:00 hikâye gemi-1 eklendi. Denetim: 2 ONAY / 0 RET.
 CEO: paket gerekli: 2-4 Ara 13:00 ve 21:00 v4 Reels boş. OWNER: ios-kapi-1 'son 3 gün en yüksek oran' kuralı dışı (%0,68, Owner seçimi); kalp-1 (%1,9) daha uygun.

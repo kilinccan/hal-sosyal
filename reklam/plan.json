@@ -81,6 +81,18 @@
       "bitis": "2026-12-05",
       "yas_min": 18,
       "yas_max": 44,
+      "durum": "durdur"
+    },
+    {
+      "ad": "ios-kalp-1",
+      "medya_id": "18140399872637638",
+      "hedef": "app_store",
+      "link": "https://kilinccan.github.io/hal/?k=kalp1",
+      "gunluk_tl": 80,
+      "baslangic": "2026-12-04",
+      "bitis": "2026-12-05",
+      "yas_min": 18,
+      "yas_max": 44,
       "durum": "aktif"
     }
   ]
