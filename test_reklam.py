@@ -121,6 +121,19 @@ class UzlastirTest(unittest.TestCase):
         self.assertEqual(len(olusturma), 3)  # kampanya, adset, reklam
         self.assertEqual(self.cagrilar[-1][1], {"status": "ACTIVE"})
 
+    def test_uygulama_hedefi_magazaya_gider(self):
+        kontrol([oge(hedef="uygulama")])
+        with self.assertRaises(reklam.Hata):
+            kontrol([oge(hedef="uygulama", link="https://kilinccan.github.io/hal/?k=x")])
+        reklam.uzlastir({"reklamlar": [oge(hedef="uygulama")]}, {"reklamlar": {}}, self.ctx(), lambda: None)
+        veri = dict(self.cagrilar)
+        self.assertEqual(veri["act_1/campaigns"]["objective"], "OUTCOME_APP_PROMOTION")
+        self.assertNotIn("destination_type", veri["act_1/adsets"])
+        self.assertEqual(json.loads(veri["act_1/adsets"]["promoted_object"]),
+                         {"application_id": reklam.META_APP_ID, "object_store_url": reklam.MAGAZA_URL})
+        self.assertEqual(json.loads(veri["act_1/adcreatives"]["call_to_action"]),
+                         {"type": "INSTALL_MOBILE_APP", "value": {"link": reklam.MAGAZA_URL}})
+
 
 class MetaHatasi(unittest.TestCase):
     def coz(self, **ek):
