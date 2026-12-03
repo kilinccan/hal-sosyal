@@ -94,6 +94,17 @@
       "yas_min": 18,
       "yas_max": 44,
       "durum": "aktif"
+    },
+    {
+      "ad": "ios-uyg-mesaj",
+      "medya_id": "18129606712808148",
+      "hedef": "uygulama",
+      "gunluk_tl": 60,
+      "baslangic": "2026-12-06",
+      "bitis": "2026-12-06",
+      "yas_min": 18,
+      "yas_max": 44,
+      "durum": "aktif"
     }
   ]
 }
