@@ -59,3 +59,4 @@ OWNER: Meta 'API access blocked' yeniden; Meta Developers → uygulama → App R
 OWNER: 15:00 'Görüldü' Reels'inin kapağını uygulamadan elle seç (Düzenle → Kapağı düzenle).
 2026-11-22 · 15:20 CEO: Owner kararı: Reels öncelikli, 18:00 dilimi Reels (YONETIM güncellendi). 18:00'e HÂL anları 2 · Gece listesi (Ahzâb 33:3) kondu, denetim 1. tur ONAY.
 - 3 Ara 22:50: yagmur-1 animasyon (Zümer 39:53) yayında, medya 17915743749664738. İlk 3 deneme container ERROR: push sonrası Pages deploy bitmeden tetiklendi (404 önbelleği); ~12 dk sonra geçti.
+- 3 Ara: uygulama hedefi (PR #30, doğrudan App Store) Meta kabul etti: ios-uyg-mesaj oluşturuldu, 6 Ara 60 TL başlar. 7 Ara: tık/harcama + ASC 6 Ara indirme vs site yolu (ios-mesaj-2) karşılaştır; Delivery error var mı bak.
