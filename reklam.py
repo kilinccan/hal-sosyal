@@ -25,13 +25,19 @@ KURUS = 100  # [Varsayım] TRY için bütçe birimi kuruş (1/100)
 #  app_store: OUTCOME_TRAFFIC + LINK_CLICKS + WEBSITE; creative call_to_action DOWNLOAD + link (2061015 "link zorunlu" hatası
 #   profil_ziyareti'nde görüldü). Link kendi indirme sayfamız: Meta App Store linkini yalnız App Installs hedefinde kabul
 #   ediyor (26 Kas Delivery error); sayfadaki buton App Store'a gider.
+#  uygulama: OUTCOME_APP_PROMOTION + LINK_CLICKS, promoted_object application_id + object_store_url; creative INSTALL_MOBILE_APP.
+#   Uygulamada Meta SDK yok (veri toplamaz): yükleme optimizasyonu yok, tık optimizasyonu [Varsayım]; Meta uygulamasına iOS platformu
+#   (com.halapp.hal, 6837715909) ve reklam hesabı eklendi (Owner 3 Ara).
 # [Varsayım] is_adset_budget_sharing_enabled=false (bütçe adset'te), targeting_automation.advantage_audience=0, campaigns?filtering EQUAL operatörü
 HEDEFLER = {
     "profil_ziyareti": ("OUTCOME_TRAFFIC", "PROFILE_VISIT", "INSTAGRAM_PROFILE"),
     "etkilesim": ("OUTCOME_ENGAGEMENT", "POST_ENGAGEMENT", "ON_POST"),
     "erisim": ("OUTCOME_AWARENESS", "REACH", None),
     "app_store": ("OUTCOME_TRAFFIC", "LINK_CLICKS", "WEBSITE"),
+    "uygulama": ("OUTCOME_APP_PROMOTION", "LINK_CLICKS", None),
 }
+META_APP_ID = "1840286530746385"
+MAGAZA_URL = "https://apps.apple.com/app/id6837715909"
 APP_STORE_RE = re.compile(r"^https://kilinccan\.github\.io/hal/(\?[A-Za-z0-9=&_.-]*)?$")
 # Insights action_type adları [Varsayım]; bulunamazsa rapor "-" yazar
 EYLEMLER = {"tiklama": ("link_click",), "profil": ("instagram_profile_visits", "profile_visit"), "takip": ("follow", "onsite_conversion.ig_follow"),
@@ -231,6 +237,12 @@ def mevcut(ctx, yol, ad=None):
     return None
 
 
+def tanitilan(o, ctx):
+    if o["hedef"] == "uygulama":
+        return {"application_id": META_APP_ID, "object_store_url": MAGAZA_URL}
+    return {"page_id": ctx["sayfa"]}
+
+
 def yeni_olustur(o, ctx, kayit, kaydet):
     """Önce PAUSED; her adımın id'si hemen durum.json'a yazılır, yarım kalırsa sonraki koşu kaldığı yerden sürer.
     Meta'da hal-<ad> kampanyası varsa yeniden üretmek yerine o kullanılır."""
@@ -260,7 +272,7 @@ def yeni_olustur(o, ctx, kayit, kaydet):
                     "daily_budget": int(round(o["gunluk_tl"] * KURUS)), "billing_event": "IMPRESSIONS",
                     "optimization_goal": hedef, "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
                     "start_time": baslangic.isoformat(), "end_time": zaman(gun(o["bitis"], "bitis"), True),
-                    "targeting": json.dumps(hedefleme(o)), "promoted_object": json.dumps({"page_id": ctx["sayfa"]})}
+                    "targeting": json.dumps(hedefleme(o)), "promoted_object": json.dumps(tanitilan(o, ctx))}
             if hedef_tur:
                 veri["destination_type"] = hedef_tur
             kayit["adset"] = post(f"{hesap}/adsets", veri)["id"]
@@ -278,6 +290,8 @@ def yeni_olustur(o, ctx, kayit, kaydet):
                 "source_instagram_media_id": kayit["medya"]}
         if o.get("link"):
             veri["call_to_action"] = json.dumps({"type": "DOWNLOAD", "value": {"link": o["link"]}})
+        elif o["hedef"] == "uygulama":
+            veri["call_to_action"] = json.dumps({"type": "INSTALL_MOBILE_APP", "value": {"link": MAGAZA_URL}})
         kayit["creative"] = post(f"{hesap}/adcreatives", veri)["id"]
         kaydet()
     kayit["reklam"] = post(f"{hesap}/ads", {
