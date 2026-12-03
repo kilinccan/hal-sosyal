@@ -104,6 +104,17 @@
       "bitis": "2026-12-06",
       "yas_min": 18,
       "yas_max": 44,
+      "durum": "durdur"
+    },
+    {
+      "ad": "ios-uyg-kalp",
+      "medya_id": "18140399872637638",
+      "hedef": "uygulama",
+      "gunluk_tl": 60,
+      "baslangic": "2026-12-06",
+      "bitis": "2026-12-06",
+      "yas_min": 18,
+      "yas_max": 44,
       "durum": "aktif"
     }
   ]
