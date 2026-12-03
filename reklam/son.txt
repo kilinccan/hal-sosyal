@@ -5,10 +5,12 @@ ios-mesaj-gorundu | PAUSED | 158.79 | 3580 | 199 | - | - | -
 ios-saat-0207 | PAUSED | 0.00 | - | - | - | - | -
 takip-gece3 | PAUSED | 0.00 | - | - | - | - | -
 ios-yol-1 | PAUSED | 78.57 | 1588 | 71 | - | - | 1
-ios-mesaj-2 | ACTIVE | 122.73 | 3642 | 188 | - | - | 2
+ios-mesaj-2 | ACTIVE | 123.50 | 3679 | 188 | - | - | 2
 ios-kapi-1 | PAUSED | 0.00 | - | - | - | - | -
 ios-kalp-1 | ACTIVE | 0.00 | - | - | - | - | -
-hesap bu ay harcama 122.73 / 500 TL
-plan geçerli: 9 reklam
-ios-uyg-mesaj: oluşturuluyor (PAUSED)
-ios-uyg-mesaj: ACTIVE
+ios-uyg-mesaj | ACTIVE | 0.00 | - | - | - | - | -
+hesap bu ay harcama 123.50 / 500 TL
+plan geçerli: 10 reklam
+ios-uyg-mesaj: PAUSED
+ios-uyg-kalp: oluşturuluyor (PAUSED)
+ios-uyg-kalp: ACTIVE
