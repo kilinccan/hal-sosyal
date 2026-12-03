@@ -58,3 +58,4 @@ OWNER: Meta 'API access blocked' yeniden; Meta Developers → uygulama → App R
 2026-11-22 · 16:05 CEO: Reels kapağı siyahtı (video karartmayla açılıyor, thumb_offset=0). main PR #13: kapak 2. saniye. Yeni videoda ilk 2 sn'de anlamlı kare olsun.
 OWNER: 15:00 'Görüldü' Reels'inin kapağını uygulamadan elle seç (Düzenle → Kapağı düzenle).
 2026-11-22 · 15:20 CEO: Owner kararı: Reels öncelikli, 18:00 dilimi Reels (YONETIM güncellendi). 18:00'e HÂL anları 2 · Gece listesi (Ahzâb 33:3) kondu, denetim 1. tur ONAY.
+- 3 Ara 22:50: yagmur-1 animasyon (Zümer 39:53) yayında, medya 17915743749664738. İlk 3 deneme container ERROR: push sonrası Pages deploy bitmeden tetiklendi (404 önbelleği); ~12 dk sonra geçti.
