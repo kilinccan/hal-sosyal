@@ -1,3 +1,6 @@
+2026-12-03 · Rapor 3 Ara 03:01Z: 31 takipçi, 7g erişim 12.438, 76 profil ziyareti; son 3 gün en iyi Reels gemi-1 (%1,14), kapi-1 %0,68. Reklam: ay 4,35/500 TL; ios-mesaj-2 aktif (136 erişim/5 tık), 4-5 Ara ios-kalp-1 planlı (4,35+160×1,25=204 ≤ 500).
+Değişiklik: yok; 3-5 Ara kuyruğu boş (uygun v4 paketi/hikâye adayı yok). Denetim: kuyruk ONAY; plan RET (2 tur): ios-mesaj-2 (22 Kas gönderisi) ve ios-kalp-1 (29 Kas) 'son 3 gün' gönderi kuralı dışı → plan değişikliği geri alındı, yayın planı aynı kaldı.
+OWNER: ios-mesaj-2 ve ios-kalp-1 gönderi seçimi kural dışı (kalp-1 Owner kararı); gemi-1 (18109575218357752, %1,14) uygun. İsterseniz ikisini durdurup 4-5 Ara'ya gemi-1 koyun. CEO: paket gerekli: 3-5 Ara 13:00/21:00 Reels, 4-5 Ara 11:00 hikâye. 6 Ara 13:00, 7 Ara 11:00, 10 Ara 18:00/21:00 v4 dışı, denetlenmedi.
 2026-12-02 · 09:10 CEO (Owner: kaydır): 4-5 Ara reklamı Kapı (%0,68) yerine Kalp-1'e (18140399872637638, 1.214 erişim/18 kaydet/5 paylaşım) taşındı: ios-kapi-1 durdur, ios-kalp-1 aynı tarih/bütçe (80 TL, ?k=kalp1). Toplam bütçe değişmedi. --kuru geçti.
 2026-12-02 · Rapor 1 Ara 21:54Z: 31 takipçi, 7g erişim 11.907, 83 profil ziyareti; son 3 gün en iyi Reels 29 Kas kalp-1 (~%1,9), gemi-1 %1,05, kapi-1 %0,68. Reklam: ay harcaması 0/500; ios-mesaj-2 50 TL için Meta 'Bütçe Çok Düşük' (1885272) verdi.
 Değişiklik: reklam 50→80 TL/gün, günlük toplam ≤100 için ardışık: ios-mesaj-2 2-3 Ara, ios-kapi-1 4-5 Ara (320×1,25=400 ≤500, --kuru geçti); 2 Ara 11:00 hikâye gemi-1 eklendi. Denetim: 2 ONAY / 0 RET.
@@ -55,19 +58,3 @@ OWNER: Meta 'API access blocked' yeniden; Meta Developers → uygulama → App R
 2026-11-22 · 16:05 CEO: Reels kapağı siyahtı (video karartmayla açılıyor, thumb_offset=0). main PR #13: kapak 2. saniye. Yeni videoda ilk 2 sn'de anlamlı kare olsun.
 OWNER: 15:00 'Görüldü' Reels'inin kapağını uygulamadan elle seç (Düzenle → Kapağı düzenle).
 2026-11-22 · 15:20 CEO: Owner kararı: Reels öncelikli, 18:00 dilimi Reels (YONETIM güncellendi). 18:00'e HÂL anları 2 · Gece listesi (Ahzâb 33:3) kondu, denetim 1. tur ONAY.
-2026-11-22 · 14:57 CEO: Owner 13:00 tekrar reel'ini sildi. Yeni format pilotu "HÂL anları 1 · Görüldü" (POV mesaj → 2:186) 13:00 dilimine kondu ve elle paylaşıldı; 18:00 hikâyesi yerinde. Denetim: 1. tur RET (hareke, yanlış alarm: HarfBuzz referansıyla aynı), 2. tur RET (Arapça karede sure:ayet yok → eklendi), 3. tur ONAY.
-OWNER: Yeni seri formatı denemede; 30 Kas ve 1 Ara 13:00 tekrar videoları yeni bölümlerle değiştirilecek.
-2026-11-22 · 11:44 CEO: yeni IG token çalışıyor, 11:00 hikâyesi yayınlandı, rapor güncel (medya_id var). Paylaşım engeli bitti; reklam YONETIM kurallarıyla planlanabilir.
-2026-11-22 · 11:15 CEO: IG API "API access blocked" (paylaşım + kontrol); 09/11 dilimleri çıkmadı, rapor bayat. Reklam token'ı çalışıyor (0/500 TL).
-2026-11-22 · CEO: 29 Kas, 1/3/5/6 Ara 21:00 medya yollarında "\" → "/" (404 veriyordu); kuyruğa yolu hep "/" ile yaz.
-2026-11-22 · Rapor bayat (21 Kas verisi; 4 takipçi, 7g erişim 2.207, 9 profil görüntüleme); 23-25 Kas kuyruğu 15/15 dolu, --kuru geçti. Reklam: 0 harcama, plan boş; rapor/son.txt'te medya_id sütunu yok, kanıtlı Reels seçilemedi → reklam eklenmedi (yeni rapor gelince Faz 1: 21 Kas 19:54 Reels, oran %1,4 vs 20:35 %0,3).
-2026-11-22 · 26 Kas 21:00 reel aynı gün 9-say tekrarı → 11-sabir (Bakara 153) yapıldı, altyazı uyarlandı.
-2026-11-22 · Denetim: 1. tur 15 ONAY (23-25 Kas), 26 Kas 21:00 değişikliği 1/1 ONAY; RET yok.
-2026-11-21 · Son rapor: 3 gönderi, kazanan Reels 1.339 erişim/21 kaydetme; 22-24 Kas kuyruğu 15/15 dolu, --kuru geçti.
-2026-11-21 · 22 ve 24 Kas 18:00 hikâyeleri yer değiştirdi (aynı gün aynı video tekrarı giderildi); medya havuzu 10 video, hikâye aralığı 24→27 Kas 3 gün.
-2026-11-21 · Denetim: 1. tur 13 ONAY/2 RET (aynı gün tekrar), düzeltme sonrası 2/2 ONAY. OWNER: yeni sesli video üretimi gerekli (havuz dar).
-2026-11-22 · Rapor 01:20: 1.714 erişim / 7 profil ziyareti / 3 takipçi; kazanan Reels 1.339 erişim, 21 kaydetme. Darboğaz: izleyen profile geçmiyor.
-2026-11-22 · 22 Kas-6 Ara tüm altyazılara dönüşümlü takip çağrısı (2. satır, 3 varyant). Yeni altyazıda da 2. satıra takip çağrısı koy.
-- 29 Kas 20:00: kalp-1 animasyon (Ra'd 13:28) yayında, medya 18140399872637638. Yedek: tohum-1 (Âl-i İmrân 3:139) scratchpad/anim, kuyrukta değil. Üretici `hal-sosyal-v2/uret/sinema/animasyon.mjs --sahne yol|kalp|tohum` (commit'siz).
-- 30 Kas 21:00: kapi-1 animasyon (Kâf 50:16) yayında, medya 18130874255514814 (Owner: akşamın tek Reels'i; 1 Ara reklam adayı, kalp-1 ile kıyas).
-- 1 Ara 21:00: gemi-1 animasyon (Tâhâ 20:46) yayında, medya 18109575218357752. Reklam 2-5 Ara: ios-mesaj-2 + ios-kapi-1 50+50; bütçe artık aylık (PR #29, this_month, 500 TL/ay).
