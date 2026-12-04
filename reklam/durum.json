@@ -190,7 +190,7 @@
       "creative": "1758647922354012",
       "reklam": "120251081191610176",
       "durum_meta": "PAUSED",
-      "harcama_tl": 60.31
+      "harcama_tl": 61.17
     },
     "ios-uyg-mesaj": {
       "plan": {
@@ -231,6 +231,25 @@
       "reklam": "120251113879230176",
       "durum_meta": "ACTIVE",
       "harcama_tl": 0.0
+    },
+    "ios-uyg-kalp-5": {
+      "plan": {
+        "medya_id": "18140399872637638",
+        "kuyruk": null,
+        "hedef": "uygulama",
+        "baslangic": "2026-12-05",
+        "link": null,
+        "ilgi": null,
+        "gunluk_tl": 60,
+        "bitis": "2026-12-05",
+        "durum": "aktif"
+      },
+      "medya": "18140399872637638",
+      "kampanya": "120251129642040176",
+      "adset": "120251129642080176",
+      "creative": "1153729640918968",
+      "reklam": "120251129642450176",
+      "durum_meta": "ACTIVE"
     }
   }
 }
