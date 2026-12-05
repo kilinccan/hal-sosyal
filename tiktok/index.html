@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>HÂL TikTok paketi</title>
+<style>
+body{font:16px/1.45 -apple-system,sans-serif;margin:0 auto;max-width:640px;padding:16px;background:#f6f4ef;color:#1e1c18}
+h2{margin:32px 0 6px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g img{width:100%;border-radius:6px}video{width:100%;border-radius:8px}
+pre{white-space:pre-wrap;background:#fff;padding:10px;border-radius:8px;user-select:all}
+</style></head><body>
+<h1>TikTok paketi</h1>
+<p>Görsele basılı tut → Fotoğraflara kaydet. Açıklamaya dokun, hepsi seçilir → kopyala.
+TikTok'ta + → Fotoğraf → görselleri sırayla seç → TikTok'tan sakin bir ses ekle → açıklamayı yapıştır.</p>
+<div id="p"></div>
+<script>
+const M = '../medya/instagram/', V = '../medya/video/v4/';
+const ETIKET = '\nMeal: Elmalılı Hamdi Yazır. Uygulama: App Store\'da "HÂL".\n#ayet #kuran #dua #kuranmeali #huzur #keşfet';
+const SET = [
+  ['6 Ara · slayt', 'carousel-kaygi', 'Kaygılı hissettiğinde okunacak 5 ayet. Kaydet, lazım olur.'],
+  ['6 Ara akşam · video', 'kalp-1', 'Zihnin dağınık mı? Bunu aklı karışık birine gönder.'],
+  ['7 Ara · slayt', 'carousel-yorgun', 'Yorgun birine gönder. Sadece "seni düşündüm" demek için.'],
+  ['7 Ara akşam · video', 'gemi-1', 'Kimse duymuyor mu? O işitir, O görür.'],
+  ['8 Ara · slayt', 'carousel-sukur', 'Bugün şükrettiğin biri var mı? Ona gönder.'],
+  ['8 Ara akşam · video', 'yagmur-1', 'İçin kurudu mu? Ümidini kesme.'],
+  ['9 Ara akşam · video', 'tohum-1', 'Gömüldüğünü mü sanıyorsun? Oysa kök salıyorsun.'],
+  ['10 Ara sabah · slayt (Regaip)', 'carousel-regaip', 'Regaip Kandili için 5 ayet. Kaydet, sevdiklerine gönder. Kandiliniz mübarek olsun.'],
+  ['10 Ara akşam · video', 'kapi-1', 'Kapılar kapalı mı? Sen çal. O sana yakın.'],
+  ['11 Ara akşam · video', 'yol-1', 'Yolunu kaybettiğini mi sanıyorsun? Bunu yolda olan birine gönder.'],
+];
+const p = document.getElementById('p');
+for (const [baslik, ad, metin] of SET) {
+  const s = document.createElement('section');
+  const gorsel = ad.startsWith('carousel')
+    ? '<div class="g">' + [1,2,3,4,5,6].map(n => `<img src="${M}${ad}/${n}.png">`).join('') + '<img src="son.png"></div>'
+    : `<video src="${V}${ad}.mp4" controls playsinline preload="none"></video><p><a href="${V}${ad}.mp4" download>Videoyu indir</a></p>`;
+  s.innerHTML = `<h2>${baslik}</h2>${gorsel}<pre>${metin}${ETIKET}</pre>`;
+  p.append(s);
+}
+</script></body></html>
