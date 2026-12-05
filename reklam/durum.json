@@ -142,14 +142,14 @@
         "ilgi": null,
         "gunluk_tl": 80,
         "bitis": "2026-12-03",
-        "durum": "aktif"
+        "durum": "durdur"
       },
       "medya": "18129606712808148",
       "kampanya": "120251078237740176",
       "adset": "120251081173130176",
       "creative": "4123244284647941",
       "reklam": "120251081177450176",
-      "durum_meta": "ACTIVE",
+      "durum_meta": "PAUSED",
       "harcama_tl": 127.72
     },
     "ios-kapi-1": {
@@ -190,7 +190,7 @@
       "creative": "1758647922354012",
       "reklam": "120251081191610176",
       "durum_meta": "PAUSED",
-      "harcama_tl": 61.17
+      "harcama_tl": 61.18
     },
     "ios-uyg-mesaj": {
       "plan": {
@@ -249,7 +249,8 @@
       "adset": "120251129642080176",
       "creative": "1153729640918968",
       "reklam": "120251129642450176",
-      "durum_meta": "ACTIVE"
+      "durum_meta": "ACTIVE",
+      "harcama_tl": 26.19
     }
   }
 }
