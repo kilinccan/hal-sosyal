@@ -1,9 +1,9 @@
-hesap hal.uygulama: 32 takipçi, 0 takip, 16 gönderi
+hesap hal.uygulama: 33 takipçi, 0 takip, 16 gönderi
 bio: "Bugün nasılsın? Hâline uygun bir ayet, her gün 🌱 / Kaydet, sevdiğine gönder / Reklamsız · Veri toplamaz / App Store'da 👇"
-son 7 gün: reach=15169, profile_views=83, accounts_engaged=283
+son 7 gün: reach=11158, profile_views=48, accounts_engaged=198
 tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort. izleme sn | medya_id | başlık
-2026-12-03T19:47 | REELS | 25 | 0 | 1119 | 1262 | 10 | 3 | 5.0 | 17915743749664738 | İçin kurudu mu?
-2026-12-01T18:02 | REELS | 47 | 0 | 1229 | 1351 | 10 | 4 | 4.1 | 18109575218357752 | Kimse duymuyor mu?
+2026-12-03T19:47 | REELS | 26 | 0 | 1162 | 1329 | 10 | 3 | 5.1 | 17915743749664738 | İçin kurudu mu?
+2026-12-01T18:02 | REELS | 47 | 0 | 1231 | 1355 | 10 | 4 | 4.1 | 18109575218357752 | Kimse duymuyor mu?
 2026-11-30T18:02 | REELS | 27 | 0 | 1170 | 1274 | 4 | 4 | 4.4 | 18130874255514814 | Kapılar kapalı mı?
 2026-11-29T17:03 | REELS | 28 | 0 | 1216 | 1358 | 18 | 5 | 4.3 | 18140399872637638 | Zihnin dağınık mı?
 2026-11-28T17:02 | REELS | 43 | 1 | 1216 | 1347 | 12 | 1 | 4.3 | 18105457997185662 | Yol karanlık mı?
@@ -16,5 +16,5 @@ tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort
 2026-11-23T20:02 | REELS | 14 | 0 | 1374 | 1474 | 1 | 2 | 3.6 | 18100254926121169 | Pazartesi sabahı ruhum hâlâ pazar. Senin
 2026-11-22T17:06 | REELS | 10 | 0 | 726 | 793 | 1 | 2 | 3.5 | 18484715104112524 | Gece 1'de yarının listesi bitmiyorsa, bu
 2026-11-22T11:59 | REELS | 51 | 0 | 1396 | 1557 | 13 | 8 | 6.0 | 18129606712808148 | Mesajın görüldü, cevap gelmedi mi?
-2026-11-21T20:35 | REELS | 5 | 1 | 1114 | 1216 | 1 | 1 | 2.0 | 17928630675204317 | Bugün nasılsın? Hâlini seç, sana uygun a
-2026-12-04T04:45Z
+2026-11-21T20:35 | REELS | 5 | 1 | 1115 | 1218 | 1 | 1 | 2.0 | 17928630675204317 | Bugün nasılsın? Hâlini seç, sana uygun a
+2026-12-05T12:32Z
