@@ -230,7 +230,7 @@
       "creative": "1573156651632833",
       "reklam": "120251113879230176",
       "durum_meta": "ACTIVE",
-      "harcama_tl": 0.0
+      "harcama_tl": 30.14
     },
     "ios-uyg-kalp-5": {
       "plan": {
@@ -242,15 +242,15 @@
         "ilgi": null,
         "gunluk_tl": 60,
         "bitis": "2026-12-05",
-        "durum": "aktif"
+        "durum": "durdur"
       },
       "medya": "18140399872637638",
       "kampanya": "120251129642040176",
       "adset": "120251129642080176",
       "creative": "1153729640918968",
       "reklam": "120251129642450176",
-      "durum_meta": "ACTIVE",
-      "harcama_tl": 26.19
+      "durum_meta": "PAUSED",
+      "harcama_tl": 59.61
     }
   }
 }
