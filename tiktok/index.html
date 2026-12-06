@@ -15,6 +15,9 @@ TikTok'ta + → Fotoğraf → görselleri sırayla seç → TikTok'tan sakin bir
 const M = '../medya/instagram/', V = '../medya/video/v4/';
 const ETIKET = '\nMeal: Elmalılı Hamdi Yazır. Uygulama: App Store\'da "HÂL".\n#ayet #kuran #dua #kuranmeali #huzur #keşfet';
 const SET = [
+  ['Yeni kanca · slayt 1 (istediğin gün)', 'slayt-yetis', 'Herkese yetişmeye çalışan birine gönder. Kaydet, lazım olur.', 6],
+  ['Yeni kanca · slayt 2', 'slayt-dert', 'Derdini anlatamayan birine gönder. Sadece "seni düşündüm" demek için.', 6],
+  ['Yeni kanca · slayt 3', 'slayt-sekme', 'Kafası kalabalık birine gönder. Bir dakika yeter.', 5],
   ['6 Ara · slayt', 'carousel-kaygi', 'Kaygılı hissettiğinde okunacak 5 ayet. Kaydet, lazım olur.'],
   ['6 Ara akşam · video', 'kalp-1', 'Zihnin dağınık mı? Bunu aklı karışık birine gönder.'],
   ['7 Ara · slayt', 'carousel-yorgun', 'Yorgun birine gönder. Sadece "seni düşündüm" demek için.'],
@@ -28,9 +31,11 @@ const SET = [
   ['11 Ara akşam · video', 'yol-1', 'Yolunu kaybettiğini mi sanıyorsun? Bunu yolda olan birine gönder.'],
 ];
 const p = document.getElementById('p');
-for (const [baslik, ad, metin] of SET) {
+for (const [baslik, ad, metin, n] of SET) {
   const s = document.createElement('section');
-  const gorsel = ad.startsWith('carousel')
+  const gorsel = n
+    ? '<div class="g">' + Array.from({length: n}, (_, i) => `<img src="${M}${ad}/${i + 1}.png">`).join('') + '</div>'
+    : ad.startsWith('carousel')
     ? '<div class="g">' + [1,2,3,4,5,6].map(n => `<img src="${M}${ad}/${n}.png">`).join('') + '<img src="son.png"></div>'
     : `<video src="${V}${ad}.mp4" controls playsinline preload="none"></video><p><a href="${V}${ad}.mp4" download>Videoyu indir</a></p>`;
   s.innerHTML = `<h2>${baslik}</h2>${gorsel}<pre>${metin}${ETIKET}</pre>`;
