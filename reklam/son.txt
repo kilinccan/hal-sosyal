@@ -9,8 +9,7 @@ ios-mesaj-2 | PAUSED | 127.72 | 3820 | 196 | - | - | 2
 ios-kapi-1 | PAUSED | 0.00 | - | - | - | - | -
 ios-kalp-1 | PAUSED | 61.18 | 1420 | 58 | - | - | 1
 ios-uyg-mesaj | PAUSED | 0.00 | - | - | - | - | -
-ios-uyg-kalp | ACTIVE | 58.87 | 713 | 18 | - | - | -
+ios-uyg-kalp | PAUSED | 58.87 | 713 | 18 | - | - | -
 ios-uyg-kalp-5 | PAUSED | 59.61 | 762 | 11 | - | - | 1
 hesap bu ay harcama 307.38 / 500 TL
 plan geçerli: 11 reklam
-ios-uyg-kalp: PAUSED
