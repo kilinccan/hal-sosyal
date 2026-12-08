@@ -1,3 +1,6 @@
+2026-12-08 · Rapor 7 Ara 14:07Z: 34 takipçi, 7g erişim 9.957, 28 profil ziyareti; son Reels 5 Ara %0,64 (4 kaydet+3 paylaşım/1.101); 7 Ara 09:06 Reels erişim 2 (yayın sorunu olabilir). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok (Owner ~213 dahil bütçe dolu), --kuru geçti.
+Değişiklik: yok; 8-10 Ara kuyruğu (HÂL anları 6/7 + hikâyeler) --kuru geçti. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan).
+CEO: paket gerekli: 8-10 Ara 21:00 Reels. OWNER: ios-uyg-kalp raporda ACTIVE görünüyor (planda 'durdur', Actions kapatır); 7 Ara 09:06 Reels'in erişimi 2, kontrol et.
 2026-12-07 · Rapor 6 Ara 12:31Z (bayat): 34 takipçi, 7g erişim 10.732, 36 profil ziyareti; son Reels 5 Ara %0,64 (4 kaydet+3 paylaşım/1.099). Reklam: ay 278,65/500 TL, yeni reklam yok; ios-uyg-kalp (bitişi geçti, hâlâ ACTIVE) 'durdur', --kuru geçti. 8-10 Ara kuyruğu --kuru geçti.
 Değişiklik: 10 Ara 09:00 kandil-1 kuyruktan çıkarıldı. Denetim: 4 ONAY / 1 RET (kandil-1: 'her akşam' vaadi, 2. satırda link, isimli-kart sayfası doğrulanamadı, Regaip tarihi doğrulanmadı) + plan ONAY.
 CEO: paket gerekli: 7 Ara 13:00/21:00, 8-10 Ara 21:00 Reels. OWNER: Regaip tarihini Diyanet'ten doğrula; kandil-1 için 3. satırı 'Hâline uygun ayetler için takip et.' yap, linki çıkar, isimli-kart sayfası yayındaysa onay ver. Gerçek kalan bütçe ~8 TL (278,65 + Owner ~213), yeni reklam eklenmedi.
