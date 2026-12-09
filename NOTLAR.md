@@ -1,3 +1,6 @@
+2026-12-09 · Rapor 8 Ara 14:51Z (bayat): 34 takipçi, 7g erişim 8.731, 23 profil ziyareti; son Reels 5 Ara %0,64 (7 Ara 09:06 Reels erişim 2). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti. 9-10 Ara kuyruğu --kuru geçti.
+Değişiklik: yok. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan; videolar izlenemedi, yalnız dosya/--kuru kontrolü).
+CEO: paket gerekli: 9 Ara 21:00, 10 Ara 13:00/21:00, 11 Ara Reels. OWNER: gerçek kalan bütçe ~8 TL (307,38 + Owner ~213 > 500 olabilir); yeni reklam eklenmedi.
 2026-12-08 · Rapor 7 Ara 14:07Z: 34 takipçi, 7g erişim 9.957, 28 profil ziyareti; son Reels 5 Ara %0,64 (4 kaydet+3 paylaşım/1.101); 7 Ara 09:06 Reels erişim 2 (yayın sorunu olabilir). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok (Owner ~213 dahil bütçe dolu), --kuru geçti.
 Değişiklik: yok; 8-10 Ara kuyruğu (HÂL anları 6/7 + hikâyeler) --kuru geçti. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan).
 CEO: paket gerekli: 8-10 Ara 21:00 Reels. OWNER: ios-uyg-kalp raporda ACTIVE görünüyor (planda 'durdur', Actions kapatır); 7 Ara 09:06 Reels'in erişimi 2, kontrol et.
