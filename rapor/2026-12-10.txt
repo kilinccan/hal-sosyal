@@ -1,0 +1,20 @@
+hesap hal.uygulama: 34 takipçi, 0 takip, 19 gönderi
+bio: "Bugün nasılsın? Hâline uygun bir ayet, her gün 🌱 / Kaydet, sevdiğine gönder / Reklamsız · Veri toplamaz / App Store'da 👇"
+son 7 gün: reach=4399, profile_views=11, accounts_engaged=77
+tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort. izleme sn | medya_id | başlık
+2026-12-09T18:37 | REELS | 2 | 0 | 121 | 133 | 0 | 0 | 2.7 | 18133872625922466 | Ekran süren kaç saat? Kalbine 1 dakika a
+2026-12-08T18:10 | REELS | 29 | 0 | 972 | 1062 | 5 | 0 | 4.7 | 18225870919350921 | Herkes gitti mi?
+2026-12-07T09:06 | REELS | 1 | 0 | 4 | 4 | 0 | 0 | 8.2 | 18020147951967386 | Üzgündüm, açtım, bana bunu söyledi. HÂL’
+2026-12-05T19:05 | REELS | 25 | 0 | 1102 | 1244 | 4 | 3 | 4.7 | 17999334572840572 | Gömüldüğünü mü sanıyorsun?
+2026-12-03T19:47 | REELS | 26 | 0 | 1162 | 1329 | 10 | 3 | 5.1 | 17915743749664738 | İçin kurudu mu?
+2026-12-01T18:02 | REELS | 47 | 0 | 1231 | 1366 | 10 | 4 | 4.1 | 18109575218357752 | Kimse duymuyor mu?
+2026-11-30T18:02 | REELS | 27 | 0 | 1171 | 1275 | 4 | 4 | 4.5 | 18130874255514814 | Kapılar kapalı mı?
+2026-11-29T17:03 | REELS | 28 | 0 | 1216 | 1360 | 18 | 5 | 4.3 | 18140399872637638 | Zihnin dağınık mı?
+2026-11-28T17:02 | REELS | 43 | 1 | 1218 | 1348 | 12 | 1 | 4.3 | 18105457997185662 | Yol karanlık mı?
+2026-11-28T10:37 | REELS | 24 | 0 | 1227 | 1422 | 4 | 6 | 5.0 | 18142141264730273 | Gönderemediğin kaç taslak var?
+2026-11-26T16:49 | FEED | 2 | 0 | 17 | 46 | 0 | 0 | - | 18429939415155519 | Bu akşam hangisisin? Kaydır, numaranı yo
+2026-11-25T10:14 | REELS | 21 | 0 | 926 | 1010 | 1 | 6 | 4.4 | 18416612587095014 | Şarjın mı %3'te, sen mi?
+2026-11-24T18:52 | REELS | 26 | 0 | 1143 | 1360 | 9 | 2 | 5.2 | 17894241930621157 | Saat 02:07 ve kafandaki ses susmuyor mu?
+2026-11-24T10:26 | REELS | 16 | 0 | 1335 | 1496 | 2 | 2 | 4.3 | 17966084214215854 | Biri bitmeden öbürü geliyor. Bugün de mi
+2026-11-23T20:02 | REELS | 14 | 0 | 1375 | 1475 | 1 | 2 | 3.6 | 18100254926121169 | Pazartesi sabahı ruhum hâlâ pazar. Senin
+2026-12-10T18:50Z
