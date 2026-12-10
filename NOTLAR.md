@@ -1,3 +1,6 @@
+2026-12-10 · Rapor 9 Ara 17:17Z: 34 takipçi, 7g erişim 7.958, 21 profil ziyareti; son Reels 8 Ara 18:10 pencere-1 %0,52 (5 kaydet+0 paylaşım/957). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti. 9-10 Ara kuyruğu --kuru geçti.
+Değişiklik: yok. Denetim: 3 ONAY / 0 RET (2 kuyruk + plan; videolar izlenemedi, yalnız dosya/--kuru kontrolü).
+CEO: paket gerekli: 10 Ara 13:00/21:00, 11 Ara (Cuma 09:00 özel dahil) ve 12 Ara Reels; 11 Ara 11:00 hikâye için dünkü Reels yok. OWNER: gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
 2026-12-09 · Rapor 8 Ara 14:51Z (bayat): 34 takipçi, 7g erişim 8.731, 23 profil ziyareti; son Reels 5 Ara %0,64 (7 Ara 09:06 Reels erişim 2). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti. 9-10 Ara kuyruğu --kuru geçti.
 Değişiklik: yok. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan; videolar izlenemedi, yalnız dosya/--kuru kontrolü).
 CEO: paket gerekli: 9 Ara 21:00, 10 Ara 13:00/21:00, 11 Ara Reels. OWNER: gerçek kalan bütçe ~8 TL (307,38 + Owner ~213 > 500 olabilir); yeni reklam eklenmedi.
