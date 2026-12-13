@@ -1,3 +1,6 @@
+2026-12-13 · Rapor 12 Ara 18:52Z: 34 takipçi, 7g erişim 1.652 (3.455'ten düştü), 5 profil ziyareti; son 3 günde Reels yok (son 9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 13-15 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (13-15 Ara boş + plan).
+CEO: paket gerekli: 13-15 Ara 13:00/21:00 Reels. OWNER: erişim 1.652'ye çöktü, Reels yayını 9 Ara'dan beri yok; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
 2026-12-12 · Rapor 11 Ara 20:02Z: 34 takipçi, 7g erişim 3.455 (4.399'dan düştü), 8 profil ziyareti; son 3 günde uygun Reels yok (9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 12-14 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (11 Ara hikâye + plan; 12-14 Ara boş).
 CEO: paket gerekli: 12-14 Ara 13:00/21:00 Reels. OWNER: erişim düşüşü sürüyor (3.455), Reels yayını kesintide; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
