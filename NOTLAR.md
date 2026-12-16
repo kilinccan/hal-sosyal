@@ -1,3 +1,6 @@
+2026-12-16 · Rapor 15 Ara 23:44Z: 34 takipçi, 7g erişim 202 (1.107'den çöktü), 1 profil ziyareti, 2 etkileşen hesap; son 3 günde Reels yok (son 9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 16-18 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (16-18 Ara boş, plan).
+CEO: paket gerekli: 16-18 Ara 13:00/21:00 Reels. OWNER: 7g erişim 202'ye çöktü, Reels yayını 9 Ara'dan beri yok (hesap kısıtlanmış olabilir, Hesap Durumu'nu kontrol et); gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
 2026-12-15 · Rapor 14 Ara 19:57Z: 34 takipçi, 7g erişim 1.107, 5 profil ziyareti, 36 etkileşen hesap; son 3 günde Reels yok (son 9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 15-17 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (15-17 Ara boş, plan, çalışma ağacı).
 CEO: paket gerekli: 15-17 Ara 13:00/21:00 Reels. OWNER: erişim 7g ~1.1K'da, Reels yayını 9 Ara'dan beri yok; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
@@ -55,6 +58,3 @@ CEO: paket gerekli: 1 Ara 11:00/13:00/21:00 boş (gece-8 için 'her akşam' vaat
 2026-11-28 · Denetim 1. tur: 2 ONAY / 7 RET + plan RET. Düzeltme: 28/29/30 Kas 11:00 hikâyeleri (bitiş kartı 'yarın' aynı gün 21:00 için yanlış) ve 28 Kas 13:00 yorum-oyunu görseli (13:00 yalnız Reels, 'ayet bırakalım' olmayan mekanizma vaadi) kuyruktan çıkarıldı; 28-30 Kas 21:00 altyazıda 'her gece 21:00' → 'yeni bölümleri için takip et'.
 CEO: paket gerekli: 28 Kas 13:00 Reels, 28-30 Kas 11:00 hikâye (uygun video yok). OWNER: reklam planı: gerçek kalan ~194 TL, planlı 160×1,25=200 (~6 TL aşım); takip-gece3 70 TL'ye çekmek Meta min bütçe riskli olduğundan dokunulmadı; takip-gece3 hem gönderi hem hedefi değiştiriyor (bilinçli, Owner kararı). Gece videolarının bitiş kartı hâlâ 'yakında App Store'da'.
 2026-11-27 · 22:50 CEO: 21:00 zamanlanmış koşu gelmedi; Gece 4 elle tetiklendi (medya 17872698873658181). 18:00 Taslaklar yedeği yayınlanmadı (paylas yalnız son dilimi atar); 24-taslaklar 7 Ara 13:00'te planlı kalıyor.
-2026-11-27 · 19:45 CEO: Owner 18:00 Cuma Reels'inde (ozel-cuma-1, medya 18081152327775113) nefes benzeri ses hatası buldu. 18:00 dilimine HÂL anları 4 Taslaklar (onaylı, 7 Ara 13:00 ile 10 gün arayla) kondu; Owner eski gönderiyi silince elle tetiklenecek.
-CEO: ozel-cuma-1 sesi kontrol edilmeden yeniden kullanılmaz.
-2026-11-27 · 19:50 CEO (Owner kararı): takipçi deneyi takip-gece3 (Gece 3 Reels 18066623687528045, hedef etkilesim, 30 Kas 80 TL, iOS 18-44) Meta'da oluştu; ios-saat-0207 durduruldu (bütçe aynı). İndirme reklamı ios-mesaj-gorundu: 82,76 TL, 1.621 erişim, 98 link tıklaması (~%6). 1 Ara: takip sütununu ölç.
