@@ -17,4 +17,4 @@ tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort
 2026-11-24T18:52 | REELS | 26 | 0 | 1143 | 1360 | 9 | 2 | 5.2 | 17894241930621157 | Saat 02:07 ve kafandaki ses susmuyor mu?
 2026-11-24T10:26 | REELS | 16 | 0 | 1335 | 1496 | 2 | 2 | 4.3 | 17966084214215854 | Biri bitmeden öbürü geliyor. Bugün de mi
 2026-11-23T20:02 | REELS | 14 | 0 | 1375 | 1475 | 1 | 2 | 3.6 | 18100254926121169 | Pazartesi sabahı ruhum hâlâ pazar. Senin
-2026-12-18T09:59Z
+2026-12-19T09:36Z
