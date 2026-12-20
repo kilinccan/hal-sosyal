@@ -1,3 +1,6 @@
+2026-12-20 · Rapor 19 Ara 09:36Z: 34 takipçi, 7g erişim 9, 0 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (121 erişim/0 kaydet), 11 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 20-22 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
+CEO: paket gerekli: 20-22 Ara 13:00/21:00 Reels. OWNER: erişim 9'da, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
 2026-12-19 · Rapor 18 Ara 09:59Z (yeni rapor yok): 34 takipçi, 7g erişim 9, 0 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (121 erişim/0 kaydet), 10 gündür Reels yok. Reklam: ay 307,38/500 TL (durum.json kümülatif 545 TL), plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 19-21 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY (plan, çalışma ağacı) / 1 'RET' (kuyruk boş: dosya yok, boş dilim kusur değil).
 CEO: paket gerekli: 19-21 Ara 13:00/21:00 Reels. OWNER: erişim 9'da, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
