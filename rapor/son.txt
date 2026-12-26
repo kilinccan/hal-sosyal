@@ -1,6 +1,6 @@
 hesap hal.uygulama: 33 takipçi, 0 takip, 19 gönderi
 bio: "Bugün nasılsın? Hâline uygun bir ayet, her gün 🌱 / Kaydet, sevdiğine gönder / Reklamsız · Veri toplamaz / App Store'da 👇"
-son 7 gün: reach=7, profile_views=1, accounts_engaged=0
+son 7 gün: reach=5, profile_views=1, accounts_engaged=0
 tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort. izleme sn | medya_id | başlık
 2026-12-09T18:37 | REELS | 2 | 0 | 121 | 136 | 0 | 0 | 2.7 | 18133872625922466 | Ekran süren kaç saat? Kalbine 1 dakika a
 2026-12-08T18:10 | REELS | 28 | 0 | 973 | 1064 | 5 | 0 | 4.7 | 18225870919350921 | Herkes gitti mi?
@@ -17,4 +17,4 @@ tarih | tür | beğeni | yorum | erişim | izlenme | kaydetme | paylaşım | ort
 2026-11-24T18:52 | REELS | 26 | 0 | 1143 | 1360 | 9 | 2 | 5.2 | 17894241930621157 | Saat 02:07 ve kafandaki ses susmuyor mu?
 2026-11-24T10:26 | REELS | 16 | 0 | 1335 | 1496 | 2 | 2 | 4.3 | 17966084214215854 | Biri bitmeden öbürü geliyor. Bugün de mi
 2026-11-23T20:02 | REELS | 14 | 0 | 1375 | 1475 | 1 | 2 | 3.6 | 18100254926121169 | Pazartesi sabahı ruhum hâlâ pazar. Senin
-2026-12-25T11:00Z
+2026-12-26T10:32Z
