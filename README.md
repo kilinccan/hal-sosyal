@@ -2,17 +2,19 @@
 
 ## Mağaza metrikleri (`magaza.py`, `.github/workflows/magaza.yml`)
 
-Günde bir kez `yayin` dalına `magaza/son.txt` ve `magaza/YYYY-MM-DD.json` yazar.
+Günde bir kez private `kilinccan/hal-metrik` reposuna `magaza/son.txt` ve `magaza/YYYY-MM-DD.json` yazar
+(bu repo public: ticari veri buraya ve loglara yazılmaz).
 
 `magaza` environment'ı (dağıtım dalı yalnız `main`):
 
 | Tür | Ad | Nereden |
 |---|---|---|
 | secret | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` | App Store Connect > Users and Access > Integrations; rol: Sales and Reports |
-| variable | `ASC_VENDOR_NUMBER` | App Store Connect > Payments and Financial Reports |
+| secret | `ASC_VENDOR_NUMBER` | App Store Connect > Payments and Financial Reports |
 | secret | `ASA_CLIENT_ID`, `ASA_TEAM_ID`, `ASA_KEY_ID` | ads.apple.com > Account Settings > API (API kullanıcısı, salt okuma) |
 | secret | `ASA_PRIVATE_KEY` | aşağıdaki `asa_private.pem` içeriği |
 | secret | `ASA_ORG_ID` | Apple Ads organizasyon kimliği |
+| secret | `METRIK_DEPLOY_KEY` | hal-metrik'e yazma yetkili deploy key (ed25519 özel anahtar) |
 
 ### Apple Ads anahtar çifti (yerelde, repo klasörü dışında)
 

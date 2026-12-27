@@ -2,6 +2,7 @@
 import base64
 import contextlib
 import gzip
+import http.client
 import io
 import json
 import subprocess
@@ -14,6 +15,7 @@ from unittest import mock
 
 import magaza
 import magaza_istek
+import magaza_kaydet
 
 BUGUN = date(2099, 1, 15)
 DUN = "2099-01-14"
@@ -140,7 +142,9 @@ class CiktiTest(unittest.TestCase):
         ads = {"para_birimi": "TRY", "ay_harcama": 30.0, "kampanyalar": {"k": gunler[DUN]["ads"]},
                "anahtar_kelimeler": {}}
         metin = magaza.son_metni(gunler, ads, 307.38, [], BUGUN)
-        self.assertIn("son 7 gün ort. | 100 | - | 4 | 4 |", metin)
+        self.assertIn("son 7 gün ort. | 100 (7 gün) | - (0 gün) | 4 (7 gün) | 4 (7 gün) |", metin)
+        self.assertIn("| 30 (1 gün) | 2 (1 gün) | 15 (1 gün)", metin)
+        self.assertIn("2099-01-13 | 100 | - | 4 | 4 | - | - | - | - | - | - | -", metin)
         self.assertIn("fark | +0 | - | +2 | +2 |", metin)
         self.assertIn(f"{DUN} | 100 | - | 4 | 4 | - | - | - | - | 30 | 2 | 15", metin)
         self.assertIn("toplam reklam harcaması (bu ay): 337.38 TL", metin)
@@ -154,7 +158,7 @@ class CiktiTest(unittest.TestCase):
 
     def calistir(self, ortam):
         with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
-            kod = magaza.calistir(ortam, Path(d), BUGUN)
+            kod = magaza.calistir(ortam, Path(d), Path(d), BUGUN)
             return kod, Path(d, "magaza", "son.txt").read_text(encoding="utf-8")
 
     def test_secret_yoksa_atlandi_yazar_aga_cikmaz(self):
@@ -193,6 +197,78 @@ class CiktiTest(unittest.TestCase):
             kod, metin = self.calistir(ortam)
         self.assertEqual(kod, 1)
         self.assertIn("HATA satış raporu: HTTP 401", metin)
+
+
+class DayaniklilikTest(unittest.TestCase):
+    def test_ac_hatalari_hataya_cevrilir(self):
+        for ex in (TimeoutError(), ConnectionResetError(), http.client.IncompleteRead(b"x")):
+            with mock.patch("urllib.request.urlopen", side_effect=ex), self.assertRaises(magaza.Hata):
+                magaza.api("https://x/y", "t")
+        for bozuk in (b"\x1f\x8bbozuk", gzip.compress(b"a\tb\n")[:-6]):
+            with self.assertRaises(magaza.Hata):
+                magaza.tsv(bozuk)
+
+    def test_zaman_asimi_diger_kaynagi_durdurmaz(self):
+        ortam = {"ASC_KEY_ID": "k", "ASC_ISSUER_ID": "i", "ASC_KEY_P8": anahtar(), "ASC_VENDOR_NUMBER": "1"}
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as log, \
+                mock.patch("urllib.request.urlopen", side_effect=TimeoutError):
+            self.assertEqual(magaza.calistir(ortam, Path(d), Path(d, "cikti"), BUGUN), 1)
+            metin = Path(d, "cikti", "magaza", "son.txt").read_text(encoding="utf-8")
+        for ad in ("HATA satış", "HATA abonelik", "HATA analytics", "atlandı Apple Ads"):
+            self.assertIn(ad, metin)
+        self.assertNotRegex(log.getvalue(), r"\d")
+
+    def test_ay_siniri(self):
+        ayin_biri = date(2099, 2, 1)
+        gunler = {"2099-01-31": {}}
+        olcum = {"date": "2099-01-31", "localSpend": {"amount": "30", "currency": "TRY"}}
+        ortam = {a: "1" for a in ("ASA_CLIENT_ID", "ASA_TEAM_ID", "ASA_KEY_ID", "ASA_PRIVATE_KEY", "ASA_ORG_ID")}
+
+        def rapor(token, hesap, tur, bas, son, filtreler=()):
+            return [{"metadata": {"id": 1, "name": "K"}, "granularMetrics": [olcum]}] if tur == "campaigns" else []
+
+        with mock.patch.multiple(magaza, ads_token=mock.DEFAULT, ads_hesap=mock.DEFAULT, ads_rapor=rapor):
+            ads = magaza.ads_topla(ortam, gunler, ayin_biri, [])
+        self.assertEqual((ads["ay_harcama"], gunler["2099-01-31"]["ads"]["harcama"]), (0.0, 30.0))
+
+    def test_analytics_ad_eslesmezse_uyarir(self):
+        def liste(yol, token):
+            if "analyticsReportRequests?" in yol:
+                return [{"id": "r", "attributes": {}}]
+            return [{"id": "x", "attributes": {"name": "Yeni Rapor Adı"}}]
+
+        notlar = []
+        with mock.patch.object(magaza, "asc_liste", liste):
+            magaza.analytics_topla("t", {DUN: {}}, notlar)
+        self.assertIn("UYARI: analytics rapor adı eşleşmedi: Yeni Rapor Adı", notlar)
+
+
+class KaydetTest(unittest.TestCase):
+    def dolu(self, d):
+        Path(d, "magaza").mkdir()
+        Path(d, "magaza", "son.txt").write_text("x")
+
+    def test_anahtar_yoksa_hata_git_calismaz(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch("subprocess.run", side_effect=AssertionError):
+            self.dolu(d)
+            with self.assertRaisesRegex(SystemExit, "METRIK_DEPLOY_KEY yok"):
+                magaza_kaydet.kaydet({}, Path(d))
+
+    def test_anahtar_dosyasi_silinir_host_denetimi_siki(self):
+        gorulen = []
+
+        def run(komut, env, **kw):
+            gorulen.append(env["GIT_SSH_COMMAND"])
+            self.assertNotIn("METRIK_DEPLOY_KEY", env)
+            return subprocess.CompletedProcess(komut, 1 if komut[1] == "clone" else 0)
+
+        with tempfile.TemporaryDirectory() as d, mock.patch("subprocess.run", run):
+            self.dolu(d)
+            with self.assertRaisesRegex(SystemExit, "klonlanamadı"):
+                magaza_kaydet.kaydet({"METRIK_DEPLOY_KEY": "K"}, Path(d))
+        self.assertIn("StrictHostKeyChecking=yes", gorulen[0])
+        yol = gorulen[0].split(" -i ")[1].split(" -o ")[0].strip("'")
+        self.assertFalse(Path(yol).exists())
 
 
 class IstekTest(unittest.TestCase):

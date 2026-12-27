@@ -1,11 +1,14 @@
-"""Günlük App Store ve Apple Ads metrikleri. Kullanım: VERI_KOKU=veri python -X utf8 -I magaza.py
-Çıktı: VERI_KOKU/magaza/son.txt ve magaza/YYYY-MM-DD.json (yalnız toplu sayılar).
+"""Günlük App Store ve Apple Ads metrikleri. Kullanım: VERI_KOKU=veri METRIK_KOKU=cikti python -X utf8 -I magaza.py
+Girdi: VERI_KOKU/reklam/son.txt. Çıktı: METRIK_KOKU/magaza/son.txt ve magaza/YYYY-MM-DD.json.
+Ticari veri: çıktı yalnız private repoya gider (magaza_kaydet.py), loga rakam yazılmaz.
 Secret'ı olmayan kaynak "atlandı" notuyla geçilir; hata veren kaynak "HATA" notu yazar ve çıkış kodu 1 olur."""
-import base64, csv, gzip, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import base64, csv, gzip, http.client, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 VERI = Path(os.environ.get("VERI_KOKU") or Path(__file__).resolve().parent)
+CIKTI = Path(os.environ.get("METRIK_KOKU") or VERI)
 APP_ID = "6837715909"
 ASC = "https://api.appstoreconnect.apple.com/v1"
 ADS = "https://api.ads.apple.com/v1"  # Platform API; Campaign Management API v5 26.01.2027'de kapanıyor
@@ -18,6 +21,10 @@ YENIDEN_TIPLER = {"3", "3F", "3T", "F3"}
 
 class Hata(Exception):
     pass
+
+
+# Bir kaynağın bozuk yanıtı diğer kaynakları ve son.txt'yi durdurmamalı
+KAYNAK_HATALARI = (Hata, KeyError, ValueError, TypeError, AttributeError, IndexError)
 
 
 def temizle(metin):
@@ -81,22 +88,24 @@ def ac(istek_, ne):
             hatalar = govde.get("errors") or [govde.get("error")]
             ilk = hatalar[0]
             mesaj = ilk if isinstance(ilk, str) else " ".join(str(ilk.get(k, "")) for k in ("code", "detail", "message"))
-        except (ValueError, AttributeError, IndexError, TypeError):
+        except (ValueError, AttributeError, IndexError, TypeError, OSError, http.client.HTTPException):
             mesaj = "gövde okunamadı"
         hata = Hata(temizle(f"HTTP {ex.code} {ne}: {mesaj}"))
         hata.kod = ex.code
         raise hata from None
-    except urllib.error.URLError as ex:
-        raise Hata(temizle(f"{ne}: {ex.reason}")) from None
+    except (OSError, http.client.HTTPException) as ex:  # URLError, TimeoutError ve IncompleteRead dahil
+        raise Hata(temizle(f"{ne}: {getattr(ex, 'reason', None) or type(ex).__name__}")) from None
 
 
 def api(url, token, govde=None, basliklar=None):
     """govde verilirse JSON POST, yoksa GET; token yalnız Authorization başlığında."""
-    h = {"Authorization": f"Bearer {token}", **(basliklar or {})}
+    h = dict(basliklar or {})
     veri = None
     if govde is not None:
         veri, h["Content-Type"] = json.dumps(govde).encode(), "application/json"
-    return ac(urllib.request.Request(url, data=veri, headers=h), urllib.parse.urlsplit(url).path)
+    r = urllib.request.Request(url, data=veri, headers=h)
+    r.add_unredirected_header("Authorization", f"Bearer {token}")  # yönlendirmede taşınmaz
+    return ac(r, urllib.parse.urlsplit(url).path)
 
 
 def asc_liste(yol, token):
@@ -112,7 +121,10 @@ def asc_liste(yol, token):
 
 def tsv(veri):
     if veri[:2] == b"\x1f\x8b":
-        veri = gzip.decompress(veri)
+        try:
+            veri = gzip.decompress(veri)
+        except (OSError, EOFError, zlib.error):
+            raise Hata("bozuk gzip yanıtı") from None
     return list(csv.DictReader(io.StringIO(veri.decode("utf-8-sig")), delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
@@ -178,7 +190,7 @@ def abonelik_ozeti(satirlar):
 def satis_topla(token, satici, gunler, notlar):
     try:
         sku = json.loads(api(f"{ASC}/apps/{APP_ID}?fields%5Bapps%5D=sku", token))["data"]["attributes"]["sku"]
-    except Hata as ex:
+    except KAYNAK_HATALARI as ex:
         sku = None
         notlar.append(f"uygulama SKU okunamadı, IAP satırları süzülmedi: {ex}")
     for ad, tur, surum, ozet in (("satış", "SALES", "1_1", lambda r: satis_ozeti(r, sku)),
@@ -188,8 +200,8 @@ def satis_topla(token, satici, gunler, notlar):
                 satirlar = satis_raporu(token, satici, tur, surum, gun)
                 if satirlar is not None:
                     kayit.update(ozet(satirlar))
-        except (Hata, KeyError, ValueError) as ex:
-            notlar.append(f"HATA {ad} raporu: {temizle(repr(ex) if isinstance(ex, KeyError) else ex)}")
+        except KAYNAK_HATALARI as ex:
+            notlar.append(f"HATA {ad} raporu: {temizle(ex if isinstance(ex, Hata) else repr(ex))}")
 
 
 # --- Analytics Reports ---
@@ -257,12 +269,16 @@ def analytics_topla(token, gunler, notlar):
         for parca, isle in (("discovery and engagement", kesif_isle), ("downloads standard", indirme_isle)):
             uyan = [r["id"] for r in raporlar
                     if parca in r["attributes"]["name"].lower() and "standard" in r["attributes"]["name"].lower()]
+            if raporlar and not uyan:
+                adlar = ", ".join(sorted(r["attributes"]["name"] for r in raporlar))
+                notlar.append(f"UYARI: analytics rapor adı eşleşmedi: {adlar}")
+                continue
             veri = analytics_satirlari(token, uyan[0], min(gunler)) if uyan else {}
             if not veri:
                 notlar.append(f"analytics '{parca}': henüz veri yok (ilk rapor 1-2 gün sürer)")
             isle(gunler, veri)
-    except (Hata, KeyError, ValueError) as ex:
-        notlar.append(f"HATA analytics: {temizle(repr(ex) if isinstance(ex, KeyError) else ex)}")
+    except KAYNAK_HATALARI as ex:
+        notlar.append(f"HATA analytics: {temizle(ex if isinstance(ex, Hata) else repr(ex))}")
 
 
 # --- Apple Ads ---
@@ -316,10 +332,10 @@ def ads_topla(ortam, gunler, bugun, notlar):
         token = ads_token(*(ortam[a] for a in adlar[:4]))
         hesap = ads_hesap(token, ortam["ASA_ORG_ID"])
         dun = bugun - timedelta(days=1)
-        ay_basi = dun.replace(day=1).isoformat()
+        ay_basi = bugun.replace(day=1).isoformat()  # Meta'nın "bu ay"ı ile aynı ay
         bas, son = min(ay_basi, min(gunler)), dun.isoformat()
         ads = {"para_birimi": None, "ay_harcama": 0.0, "kampanyalar": {}, "anahtar_kelimeler": {}}
-        gunluk = {g: {"harcama": 0, "gosterim": 0, "dokunma": 0, "indirme": 0} for g in gunler}
+        gunluk = {}  # verisi gelmeyen gün "-" kalır
         for k in ads_rapor(token, hesap, "campaigns", bas, son):
             meta = k["metadata"]
             for g in k.get("granularMetrics") or []:
@@ -327,20 +343,20 @@ def ads_topla(ortam, gunler, bugun, notlar):
                 ads["para_birimi"] = (g.get("localSpend") or {}).get("currency") or ads["para_birimi"]
                 if g["date"] >= ay_basi:
                     ads["ay_harcama"] = round(ads["ay_harcama"] + m["harcama"], 2)
-                if g["date"] in gunluk:
-                    topla_metrik(gunluk[g["date"]], m)
+                if g["date"] in gunler:
+                    topla_metrik(gunluk.setdefault(g["date"], {}), m)
                     topla_metrik(ads["kampanyalar"].setdefault(meta["name"], {}), m)
             filtre = [{"field": "campaignId", "operator": "EQUALS", "value": str(meta["id"])}]
             for a in ads_rapor(token, hesap, "keywords", min(gunler), son, filtre):
                 ad = f"{a['metadata']['text']} [{a['metadata']['matchType']}] / {meta['name']}"
                 for g in a.get("granularMetrics") or []:
-                    if g["date"] in gunluk:
+                    if g["date"] in gunler:
                         topla_metrik(ads["anahtar_kelimeler"].setdefault(ad, {}), metrik(g))
         for g, m in gunluk.items():
             gunler[g]["ads"] = m
         return ads
-    except (Hata, KeyError, ValueError) as ex:
-        notlar.append(f"HATA Apple Ads: {temizle(repr(ex) if isinstance(ex, KeyError) else ex)}")
+    except KAYNAK_HATALARI as ex:
+        notlar.append(f"HATA Apple Ads: {temizle(ex if isinstance(ex, Hata) else repr(ex))}")
         return None
 
 
@@ -362,6 +378,15 @@ def oran(kayitlar, pay, payda, carpan):
     cift = [(a, b) for a, b in cift if a is not None and b is not None]
     bolen = sum(b for _, b in cift)
     return carpan * sum(a for a, _ in cift) / bolen if bolen else None
+
+
+def gun_sayisi(kayitlar):
+    """Her sütunun ortalamasına giren gün sayısı; oranlarda iki değeri de bilinen günler."""
+    sayilar = [sum(x is not None for x in sutun) for sutun in zip(*(degerler(k) for k in kayitlar))]
+    sayilar[2] = sum(k.get("ilk") is not None and k.get("gosterim") is not None for k in kayitlar)
+    sayilar[10] = sum((k.get("ads") or {}).get("harcama") is not None and (k.get("ads") or {}).get("indirme") is not None
+                      for k in kayitlar)
+    return sayilar
 
 
 def satir(kayitlar):
@@ -397,8 +422,10 @@ def son_metni(gunler, ads, meta, notlar, bugun):
          " | ".join(("tarih",) + SUTUNLAR)]
     s += [" | ".join([g] + [yaz(x) for x in satir([gunler[g]])]) for g in tarihler]
     a, b = satir(simdi), satir(once)
-    s += ["", " | ".join(["son 7 gün ort."] + [yaz(x) for x in a]),
-          " | ".join(["önceki 7 gün ort."] + [yaz(x) for x in b]),
+    def ortalama(ad, degerleri, kayitlar):
+        return " | ".join([ad] + [f"{yaz(x)} ({n} gün)" for x, n in zip(degerleri, gun_sayisi(kayitlar))])
+
+    s += ["", ortalama("son 7 gün ort.", a, simdi), ortalama("önceki 7 gün ort.", b, once),
           " | ".join(["fark"] + [yaz(None if x is None or y is None else round(x - y, 2), "+") for x, y in zip(a, b)])]
 
     gelir, kaynak = {}, {}
@@ -429,7 +456,7 @@ def son_metni(gunler, ads, meta, notlar, bugun):
     return "\n".join(s) + "\n"
 
 
-def calistir(ortam, veri_koku, bugun):
+def calistir(ortam, veri_koku, cikti_koku, bugun):
     gunler = {(bugun - timedelta(days=i)).isoformat(): {} for i in range(GUN, 0, -1)}
     notlar = []
     eksik = [a for a in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_P8") if not ortam.get(a)]
@@ -449,15 +476,17 @@ def calistir(ortam, veri_koku, bugun):
     ads = ads_topla(ortam, gunler, bugun, notlar)
     meta = meta_harcama(veri_koku / "reklam" / "son.txt")
 
-    klasor = veri_koku / "magaza"
-    klasor.mkdir(exist_ok=True)
+    klasor = cikti_koku / "magaza"
+    klasor.mkdir(parents=True, exist_ok=True)
     ham = {"tarih": bugun.isoformat(), "gunler": gunler, "apple_ads": ads, "meta_ay_tl": meta, "notlar": notlar}
     (klasor / f"{bugun.isoformat()}.json").write_text(json.dumps(ham, ensure_ascii=False, indent=1), encoding="utf-8")
     metin = son_metni(gunler, ads, meta, notlar, bugun)
     (klasor / "son.txt").write_text(metin, encoding="utf-8")
-    print(metin)
-    return 1 if any(n.startswith("HATA") for n in notlar) else 0
+    if any(n.startswith("HATA") for n in notlar):
+        print("kaynak hatası var; ayrıntı magaza/son.txt notlarında")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(calistir(os.environ, VERI, datetime.now(timezone.utc).date()))
+    sys.exit(calistir(os.environ, VERI, CIKTI, datetime.now(timezone.utc).date()))
