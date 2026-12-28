@@ -139,7 +139,7 @@ def satis_raporu(token, satici, tur, surum, gun):
     q = urllib.parse.urlencode({"filter[frequency]": "DAILY", "filter[reportType]": tur, "filter[reportSubType]": "SUMMARY",
                                 "filter[vendorNumber]": satici, "filter[reportDate]": gun, "filter[version]": surum})
     try:
-        return tsv(api(f"{ASC}/salesReports?{q}", token))
+        return tsv(api(f"{ASC}/salesReports?{q}", token, basliklar={"Accept": "application/a-gzip"}))
     except Hata as ex:
         if getattr(ex, "kod", None) != 404:
             raise
