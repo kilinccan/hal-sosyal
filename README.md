@@ -14,6 +14,8 @@ Günde bir kez private `kilinccan/hal-metrik` reposuna `magaza/son.txt` ve `maga
 | secret | `ASA_CLIENT_ID`, `ASA_TEAM_ID`, `ASA_KEY_ID` | ads.apple.com > Account Settings > API (API kullanıcısı, salt okuma) |
 | secret | `ASA_PRIVATE_KEY` | aşağıdaki `asa_private.pem` içeriği |
 | secret | `ASA_ORG_ID` | Apple Ads organizasyon kimliği |
+| secret | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | developers.tiktok.com uygulaması |
+| secret | `TIKTOK_REFRESH_TOKEN` | OAuth izni (`user.info.basic`, `user.info.stats`, `video.list`); süresi `son.txt`'te, bitmeden yenile |
 | secret | `METRIK_DEPLOY_KEY` | hal-metrik'e yazma yetkili deploy key (ed25519 özel anahtar) |
 
 ### Apple Ads anahtar çifti (yerelde, repo klasörü dışında)

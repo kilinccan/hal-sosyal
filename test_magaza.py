@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 import urllib.error
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -197,6 +197,69 @@ class CiktiTest(unittest.TestCase):
             kod, metin = self.calistir(ortam)
         self.assertEqual(kod, 1)
         self.assertIn("HATA satış raporu: HTTP 401", metin)
+
+
+TT_ORTAM = {"TIKTOK_CLIENT_KEY": "ck", "TIKTOK_CLIENT_SECRET": "cs", "TIKTOK_REFRESH_TOKEN": "rft.gizli"}
+
+
+def video(gun, **alanlar):
+    zaman = datetime(gun.year, gun.month, gun.day, 12, tzinfo=timezone.utc).timestamp()
+    return {"id": str(gun), "create_time": int(zaman), "title": "başlık | iki\nsatır " + "x" * 60, "view_count": 200,
+            "like_count": 10, "share_count": 2, "comment_count": 1, **alanlar}
+
+
+class TikTokTest(unittest.TestCase):
+    def test_uctan_uca_sayfalama_ve_dunden_fark(self):
+        def urlopen(istek, timeout):
+            url = istek.full_url
+            if url.endswith("/oauth/token/"):
+                self.assertIn(b"grant_type=refresh_token", istek.data)
+                y = {"access_token": "act.gizli", "refresh_token": "rft.yeni", "refresh_expires_in": 10 * 86400}
+            elif "/user/info/" in url:
+                self.assertEqual(istek.get_header("Authorization"), "Bearer act.gizli")
+                y = {"data": {"user": {"display_name": "HÂL", "follower_count": 120, "likes_count": 900}},
+                     "error": {"code": "ok"}}
+            else:
+                ikinci = "cursor" in json.loads(istek.data)
+                v = video(date(2099, 1, 9) if ikinci else date(2099, 1, 13))
+                y = {"data": {"videos": [v], "has_more": not ikinci, "cursor": 5}, "error": {"code": "ok"}}
+            return Yanit(json.dumps(y).encode())
+
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch("urllib.request.urlopen", urlopen):
+            Path(d, "onceki").mkdir()
+            Path(d, "onceki", f"{DUN}.json").write_text(
+                json.dumps({"tiktok": {"hesap": {"follower_count": 100, "likes_count": 905}}}), encoding="utf-8")
+            self.assertEqual(magaza.calistir(TT_ORTAM, Path(d), Path(d), BUGUN), 0)
+            metin = Path(d, "magaza", "son.txt").read_text(encoding="utf-8")
+            ham = Path(d, "magaza", f"{BUGUN}.json").read_text(encoding="utf-8")
+        self.assertIn("takipçi: 120 (dünden fark: +20)", metin)
+        self.assertIn("toplam beğeni: 900 (dünden fark: -5)", metin)
+        self.assertIn("\nson paylaşımdan bu yana 2 gün", metin)
+        self.assertIn("2099-01-13 | 200 | 10 | 2 | 1 | 5 | başlık / iki satır " + "x" * 21 + "\n2099-01-09", metin)
+        self.assertIn("TikTok refresh token bitişi: 2099-01-25", metin)
+        self.assertEqual(len(json.loads(ham)["tiktok"]["videolar"]), 2)
+        for gizli in ("gizli", "rft.yeni"):
+            self.assertNotIn(gizli, metin + ham)
+
+    def test_uyari_uc_gunu_gecince(self):
+        for gun, beklenen in ((12, "son paylaşımdan bu yana 3 gün"), (11, "UYARI: son paylaşımdan bu yana 4 gün")):
+            tiktok = {"hesap": {}, "videolar": [video(date(2099, 1, gun), view_count=0)], "refresh_bitis": None}
+            metin = magaza.tiktok_metni(tiktok, None, BUGUN)
+            self.assertEqual(metin[1], beklenen)
+            self.assertIn("takipçi: - (dünden fark: -)", metin)
+
+    def test_hata_sir_sizdirmaz_cikis_1(self):
+        yanit = Yanit(b'{"error":"invalid_grant","error_description":"rft.gizli gecersiz"}')
+        notlar = []
+        with mock.patch("urllib.request.urlopen", return_value=yanit):
+            self.assertIsNone(magaza.tiktok_topla(TT_ORTAM, BUGUN, notlar))
+        self.assertEqual(notlar, ["HATA TikTok: TikTok token: invalid_grant *** gecersiz"])
+
+    def test_secret_yoksa_atlandi(self):
+        notlar = []
+        self.assertIsNone(magaza.tiktok_topla({}, BUGUN, notlar))
+        self.assertTrue(notlar[0].startswith("atlandı TikTok: secret yok"))
 
 
 class DayaniklilikTest(unittest.TestCase):

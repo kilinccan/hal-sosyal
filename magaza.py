@@ -1,5 +1,5 @@
-"""Günlük App Store ve Apple Ads metrikleri. Kullanım: VERI_KOKU=veri METRIK_KOKU=cikti python -X utf8 -I magaza.py
-Girdi: VERI_KOKU/reklam/son.txt. Çıktı: METRIK_KOKU/magaza/son.txt ve magaza/YYYY-MM-DD.json.
+"""Günlük App Store, Apple Ads ve TikTok metrikleri. Kullanım: VERI_KOKU=veri METRIK_KOKU=cikti python -X utf8 -I magaza.py
+Girdi: VERI_KOKU/reklam/son.txt ve METRIK_KOKU/onceki/<dün>.json (magaza_kaydet.py getir). Çıktı: METRIK_KOKU/magaza/son.txt ve magaza/YYYY-MM-DD.json.
 Ticari veri: çıktı yalnız private repoya gider (magaza_kaydet.py), loga rakam yazılmaz.
 Secret'ı olmayan kaynak "atlandı" notuyla geçilir; hata veren kaynak "HATA" notu yazar ve çıkış kodu 1 olur."""
 import base64, csv, gzip, http.client, io, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
@@ -14,6 +14,8 @@ ASC = "https://api.appstoreconnect.apple.com/v1"
 ADS = "https://api.ads.apple.com/v1"  # Platform API; Campaign Management API v5 26.01.2027'de kapanıyor
 TOKEN_URL = "https://appleid.apple.com/auth/oauth2/token"
 GUN = 14
+TIKTOK = "https://open.tiktokapis.com/v2"
+TR = timezone(timedelta(hours=3))
 
 ILK_TIPLER = {"1", "1F", "1T", "F1"}
 YENIDEN_TIPLER = {"3", "3F", "3T", "F3"}
@@ -30,6 +32,7 @@ KAYNAK_HATALARI = (Hata, KeyError, ValueError, TypeError, AttributeError, IndexE
 def temizle(metin):
     metin = re.sub(r"eyJ[A-Za-z0-9_.-]+", "***", str(metin))
     metin = re.sub(r"(Bearer\s+|client_secret=)\S+", r"\1***", metin)
+    metin = re.sub(r"\b(act|rft)\.[^\s\"',]+", "***", metin)
     return " ".join(metin.split())[:300]
 
 
@@ -360,6 +363,92 @@ def ads_topla(ortam, gunler, bugun, notlar):
         return None
 
 
+# --- TikTok ---
+
+def tiktok_token(client_key, client_secret, refresh_token):
+    govde = urllib.parse.urlencode({"client_key": client_key, "client_secret": client_secret,
+                                    "grant_type": "refresh_token", "refresh_token": refresh_token}).encode()
+    r = urllib.request.Request(f"{TIKTOK}/oauth/token/", data=govde,
+                               headers={"Content-Type": "application/x-www-form-urlencoded"})
+    y = json.loads(ac(r, "TikTok token"))
+    if "access_token" not in y:  # OAuth hatası HTTP 200 ile de gelebilir
+        raise Hata(temizle(f"TikTok token: {y.get('error')} {y.get('error_description', '')}"))
+    return y
+
+
+def tiktok_api(yol, token, govde=None):
+    y = json.loads(api(f"{TIKTOK}/{yol}", token, govde))
+    hata = y.get("error") or {}
+    if hata.get("code", "ok") != "ok":
+        raise Hata(temizle(f"TikTok {hata['code']}: {hata.get('message', '')}"))
+    return y["data"]
+
+
+def tiktok_videolar(token):
+    videolar, govde = [], {"max_count": 20}
+    for _ in range(100):
+        d = tiktok_api("video/list/?fields=id,title,create_time,view_count,like_count,share_count,comment_count",
+                       token, govde)
+        videolar += d.get("videos") or []
+        if not d.get("has_more"):
+            return sorted(videolar, key=lambda v: -v["create_time"])
+        govde = {"max_count": 20, "cursor": d["cursor"]}
+    raise Hata("TikTok video listesi 100 sayfada bitmedi")
+
+
+def tiktok_topla(ortam, bugun, notlar):
+    adlar = ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
+    eksik = [a for a in adlar if not ortam.get(a)]
+    if eksik:
+        notlar.append(f"atlandı TikTok: secret yok ({', '.join(eksik)})")
+        return None
+    try:
+        t = tiktok_token(*(ortam[a] for a in adlar))
+        token, omur = t["access_token"], t.get("refresh_expires_in")
+        hesap = tiktok_api("user/info/?fields=display_name,follower_count,likes_count,video_count", token)["user"]
+        return {"hesap": hesap, "videolar": tiktok_videolar(token),
+                "refresh_bitis": (bugun + timedelta(seconds=omur)).isoformat() if omur else None}
+    except KAYNAK_HATALARI as ex:
+        notlar.append(f"HATA TikTok: {temizle(ex if isinstance(ex, Hata) else repr(ex))}")
+        return None
+
+
+def onceki_tiktok(yol, notlar):
+    try:
+        return json.loads(yol.read_text(encoding="utf-8")).get("tiktok")
+    except FileNotFoundError:
+        return None
+    except (OSError, ValueError, AttributeError) as ex:
+        notlar.append(f"HATA dünkü veri okunamadı: {type(ex).__name__}")
+        return None
+
+
+def tiktok_metni(tiktok, onceki, bugun):
+    def gun(v):
+        return datetime.fromtimestamp(v["create_time"], TR).date()
+
+    hesap, eski, videolar = tiktok["hesap"], (onceki or {}).get("hesap", {}), tiktok["videolar"]
+    s = [f"TikTok: {hesap.get('display_name', '-')}"]
+    if videolar:
+        fark = (bugun - gun(videolar[0])).days
+        s.append(f"{'UYARI: ' if fark > 3 else ''}son paylaşımdan bu yana {fark} gün")
+    else:
+        s.append("UYARI: hiç video yok")
+    for ad, alan in (("takipçi", "follower_count"), ("toplam beğeni", "likes_count")):
+        x, y = hesap.get(alan), eski.get(alan)
+        s.append(f"{ad}: {yaz(x)} (dünden fark: {yaz(None if x is None or y is None else x - y, '+')})")
+    s += ["", "tarih | izlenme | beğeni | paylaşım | yorum | beğeni/izlenme % | başlık"]
+    for v in videolar[:15]:
+        izlenme, begeni = v.get("view_count"), v.get("like_count")
+        yuzde = 100 * begeni / izlenme if izlenme and begeni is not None else None
+        baslik = " ".join((v.get("title") or "").split()).replace("|", "/")[:40]
+        s.append(" | ".join([gun(v).isoformat()] + [yaz(x) for x in (
+            izlenme, begeni, v.get("share_count"), v.get("comment_count"), yuzde)] + [baslik]))
+    if tiktok["refresh_bitis"]:
+        s += ["", f"TikTok refresh token bitişi: {tiktok['refresh_bitis']}"]
+    return s
+
+
 # --- Çıktı ---
 
 SUTUNLAR = ("gösterim", "sayfa", "dönüşüm%", "ilk ind.", "yeniden", "deneme", "ücretli", "iptal",
@@ -415,7 +504,7 @@ def meta_harcama(yol):
     return float(m.group(1)) if m else None
 
 
-def son_metni(gunler, ads, meta, notlar, bugun):
+def son_metni(gunler, ads, meta, notlar, bugun, tiktok=None, onceki=None):
     tarihler = sorted(gunler)
     simdi, once = [gunler[g] for g in tarihler[-7:]], [gunler[g] for g in tarihler[-14:-7]]
     s = [f"HÂL mağaza metrikleri, {bugun.isoformat()} ('-' = veri yok; dönüşüm = ilk indirme / gösterim)", "",
@@ -451,6 +540,8 @@ def son_metni(gunler, ads, meta, notlar, bugun):
     toplam = f"{meta + ads_tl:.2f} TL" if meta is not None and ads_tl is not None else "hesaplanamadı"
     s += ["", f"toplam reklam harcaması (bu ay): {toplam} (Meta {'bilinmiyor' if meta is None else f'{meta:.2f} TL'}, "
           f"Apple Ads {ads_yazi})"]
+    if tiktok:
+        s += [""] + tiktok_metni(tiktok, onceki, bugun)
     if notlar:
         s += ["", "notlar:"] + [f"- {n}" for n in notlar]
     return "\n".join(s) + "\n"
@@ -476,11 +567,15 @@ def calistir(ortam, veri_koku, cikti_koku, bugun):
     ads = ads_topla(ortam, gunler, bugun, notlar)
     meta = meta_harcama(veri_koku / "reklam" / "son.txt")
 
+    tiktok = tiktok_topla(ortam, bugun, notlar)
+    onceki = onceki_tiktok(cikti_koku / "onceki" / f"{(bugun - timedelta(days=1)).isoformat()}.json", notlar)
+
     klasor = cikti_koku / "magaza"
     klasor.mkdir(parents=True, exist_ok=True)
-    ham = {"tarih": bugun.isoformat(), "gunler": gunler, "apple_ads": ads, "meta_ay_tl": meta, "notlar": notlar}
+    ham = {"tarih": bugun.isoformat(), "gunler": gunler, "apple_ads": ads, "meta_ay_tl": meta, "tiktok": tiktok,
+           "notlar": notlar}
     (klasor / f"{bugun.isoformat()}.json").write_text(json.dumps(ham, ensure_ascii=False, indent=1), encoding="utf-8")
-    metin = son_metni(gunler, ads, meta, notlar, bugun)
+    metin = son_metni(gunler, ads, meta, notlar, bugun, tiktok, onceki)
     (klasor / "son.txt").write_text(metin, encoding="utf-8")
     if any(n.startswith("HATA") for n in notlar):
         print("kaynak hatası var; ayrıntı magaza/son.txt notlarında")
