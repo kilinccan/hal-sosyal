@@ -1,3 +1,6 @@
+2026-12-28 · Rapor 27 Ara 10:40Z (yeni rapor yok, 33 takipçi): 7g erişim 4, 0 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (121 erişim/0 kaydet), 19 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 28-30 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
+CEO: paket gerekli: 28-30 Ara 13:00/21:00 Reels. OWNER: erişim 4'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
 2026-12-27 · Rapor 26 Ara'dan beri aynı (yeni rapor yok, 33 takipçi): 7g erişim 5, 1 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (121 erişim/0 kaydet), 18 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 27-29 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
 CEO: paket gerekli: 27-29 Ara 13:00/21:00 Reels. OWNER: erişim 5'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
@@ -55,6 +58,3 @@ CEO: paket gerekli: 10 Ara 13:00/21:00, 11 Ara (Cuma 09:00 özel dahil) ve 12 Ar
 2026-12-09 · Rapor 8 Ara 14:51Z (bayat): 34 takipçi, 7g erişim 8.731, 23 profil ziyareti; son Reels 5 Ara %0,64 (7 Ara 09:06 Reels erişim 2). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti. 9-10 Ara kuyruğu --kuru geçti.
 Değişiklik: yok. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan; videolar izlenemedi, yalnız dosya/--kuru kontrolü).
 CEO: paket gerekli: 9 Ara 21:00, 10 Ara 13:00/21:00, 11 Ara Reels. OWNER: gerçek kalan bütçe ~8 TL (307,38 + Owner ~213 > 500 olabilir); yeni reklam eklenmedi.
-2026-12-08 · Rapor 7 Ara 14:07Z: 34 takipçi, 7g erişim 9.957, 28 profil ziyareti; son Reels 5 Ara %0,64 (4 kaydet+3 paylaşım/1.101); 7 Ara 09:06 Reels erişim 2 (yayın sorunu olabilir). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok (Owner ~213 dahil bütçe dolu), --kuru geçti.
-Değişiklik: yok; 8-10 Ara kuyruğu (HÂL anları 6/7 + hikâyeler) --kuru geçti. Denetim: 5 ONAY / 0 RET (4 kuyruk + plan).
-CEO: paket gerekli: 8-10 Ara 21:00 Reels. OWNER: ios-uyg-kalp raporda ACTIVE görünüyor (planda 'durdur', Actions kapatır); 7 Ara 09:06 Reels'in erişimi 2, kontrol et.
