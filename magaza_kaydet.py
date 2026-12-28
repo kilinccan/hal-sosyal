@@ -1,7 +1,8 @@
 """METRIK_KOKU/magaza dosyalarını private kilinccan/hal-metrik reposuna deploy key ile yazar.
-Kullanım: METRIK_KOKU=cikti METRIK_DEPLOY_KEY=... python -X utf8 -I magaza_kaydet.py"""
-import os, shlex, shutil, subprocess, sys, tempfile
-from datetime import datetime, timezone
+Kullanım: METRIK_KOKU=cikti METRIK_DEPLOY_KEY=... python -X utf8 -I magaza_kaydet.py [getir]
+getir: dünkü json'ı METRIK_KOKU/onceki/ altına kopyalar (fark hesabı için)."""
+import contextlib, os, shlex, shutil, subprocess, sys, tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 DEPO = "git@github.com:kilinccan/hal-metrik.git"
@@ -9,14 +10,12 @@ DEPO = "git@github.com:kilinccan/hal-metrik.git"
 HOST_ANAHTARI = "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n"
 
 
-def kaydet(ortam, kaynak):
-    dosyalar = sorted((kaynak / "magaza").glob("*"))
-    if not dosyalar:
-        print("kaydedilecek dosya yok")
-        return
+@contextlib.contextmanager
+def depo(ortam):
+    """hal-metrik'in geçici klonu: (klon yolu, git komutu)."""
     anahtar = ortam.get("METRIK_DEPLOY_KEY")
     if not anahtar:
-        sys.exit("METRIK_DEPLOY_KEY yok: veri kaydedilmedi")
+        sys.exit("METRIK_DEPLOY_KEY yok: hal-metrik açılamadı")
     with tempfile.TemporaryDirectory() as d:  # anahtar ve klon çıkışta silinir
         gecici, klon = Path(d), Path(d, "klon")
         ozel, hostlar = gecici / "anahtar", gecici / "known_hosts"
@@ -32,6 +31,23 @@ def kaydet(ortam, kaynak):
 
         if git("clone", "-q", "--depth", "1", DEPO, str(klon), cwd=gecici):
             sys.exit("hal-metrik klonlanamadı")
+        yield klon, git
+
+
+def getir(ortam, hedef):
+    ad = f"{datetime.now(timezone.utc).date() - timedelta(days=1)}.json"
+    with depo(ortam) as (klon, _):
+        if (klon / "magaza" / ad).is_file():
+            (hedef / "onceki").mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(klon / "magaza" / ad, hedef / "onceki" / ad)
+
+
+def kaydet(ortam, kaynak):
+    dosyalar = sorted((kaynak / "magaza").glob("*"))
+    if not dosyalar:
+        print("kaydedilecek dosya yok")
+        return
+    with depo(ortam) as (klon, git):
         (klon / "magaza").mkdir(exist_ok=True)
         for dosya in dosyalar:
             shutil.copyfile(dosya, klon / "magaza" / dosya.name)
@@ -50,4 +66,5 @@ def kaydet(ortam, kaynak):
 
 
 if __name__ == "__main__":
-    kaydet(os.environ, Path(os.environ["METRIK_KOKU"]))
+    islem = getir if sys.argv[1:] == ["getir"] else kaydet
+    islem(os.environ, Path(os.environ["METRIK_KOKU"]))
