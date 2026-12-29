@@ -5,10 +5,12 @@ import gzip
 import http.client
 import io
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from datetime import date, datetime, timezone
 from pathlib import Path
 from unittest import mock
@@ -252,13 +254,45 @@ class TikTokTest(unittest.TestCase):
     def test_hata_sir_sizdirmaz_cikis_1(self):
         yanit = Yanit(b'{"error":"invalid_grant","error_description":"rft.gizli gecersiz"}')
         notlar = []
-        with mock.patch("urllib.request.urlopen", return_value=yanit):
-            self.assertIsNone(magaza.tiktok_topla(TT_ORTAM, BUGUN, notlar))
+        with tempfile.TemporaryDirectory() as d, mock.patch("urllib.request.urlopen", return_value=yanit):
+            self.assertIsNone(magaza.tiktok_topla(TT_ORTAM, BUGUN, notlar, Path(d)))
         self.assertEqual(notlar, ["HATA TikTok: TikTok token: invalid_grant *** gecersiz"])
+
+    @unittest.skipUnless(shutil.which("openssl"), "openssl yok")
+    def test_donen_token_sifreli_saklanir_ve_ertesi_gun_kullanilir(self):
+        gonderilen = []
+
+        def urlopen(istek, timeout):
+            if istek.full_url.endswith("/oauth/token/"):
+                gonderilen.append(urllib.parse.parse_qs(istek.data.decode()))
+                y = {"access_token": "act.gizli", "refresh_token": f"rft.yeni{len(gonderilen)}"}
+            elif "/user/info/" in istek.full_url:
+                y = {"data": {"user": {}}, "error": {"code": "ok"}}
+            else:
+                y = {"data": {"videos": [], "has_more": False}, "error": {"code": "ok"}}
+            return Yanit(json.dumps(y).encode())
+
+        with tempfile.TemporaryDirectory() as d, mock.patch("urllib.request.urlopen", urlopen):
+            kok = Path(d)
+            olay = kok / "olay.json"
+            olay.write_text(json.dumps({"inputs": {"tiktok_kod": " https://kilinccan.github.io/hal/gizlilik/"
+                                                                  "?code=ab%2Ac%21d&scopes=x&state=s "}}), encoding="utf-8")
+            kod = {**TT_ORTAM, "GITHUB_EVENT_PATH": str(olay)}
+            self.assertIsNotNone(magaza.tiktok_topla(kod, BUGUN, [], kok))
+            enc = (kok / "magaza" / magaza.TIKTOK_DOSYA).read_text(encoding="ascii")
+            self.assertNotIn("rft.", enc)
+            (kok / "onceki").mkdir()
+            (kok / "onceki" / magaza.TIKTOK_DOSYA).write_text(enc, encoding="ascii")
+            self.assertIsNotNone(magaza.tiktok_topla(TT_ORTAM, BUGUN, [], kok))
+        self.assertEqual(gonderilen[0]["grant_type"], ["authorization_code"])
+        self.assertEqual(gonderilen[0]["code"], ["ab*c!d"])
+        self.assertEqual(gonderilen[0]["redirect_uri"], [magaza.TIKTOK_DONUS])
+        self.assertEqual(gonderilen[1]["refresh_token"], ["rft.yeni1"])  # secret'taki eski token değil
+        self.assertEqual(magaza.tiktok_kodu({"TIKTOK_KOD": "ab%2Ac"}), "ab*c")
 
     def test_secret_yoksa_atlandi(self):
         notlar = []
-        self.assertIsNone(magaza.tiktok_topla({}, BUGUN, notlar))
+        self.assertIsNone(magaza.tiktok_topla({}, BUGUN, notlar, Path(".")))
         self.assertTrue(notlar[0].startswith("atlandı TikTok: secret yok"))
 
 

@@ -365,9 +365,39 @@ def ads_topla(ortam, gunler, bugun, notlar):
 
 # --- TikTok ---
 
-def tiktok_token(client_key, client_secret, refresh_token):
-    govde = urllib.parse.urlencode({"client_key": client_key, "client_secret": client_secret,
-                                    "grant_type": "refresh_token", "refresh_token": refresh_token}).encode()
+TIKTOK_DONUS = "https://kilinccan.github.io/hal/gizlilik/"  # developers.tiktok.com'daki redirect URI
+TIKTOK_DOSYA = "tiktok.enc"
+
+
+def tiktok_sifre(metin, anahtar, coz=False):
+    """TikTok her yenilemede yeni refresh token verip eskisini iptal eder: yenisi hal-metrik'e
+    şifreli yazılır (AES-256, parola client secret; openssl, ek paket yok)."""
+    komut = ["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-a", "-A", "-pass", "env:TT_SIFRE"]
+    r = subprocess.run(komut + (["-d"] if coz else []), input=(metin.strip() + "\n").encode(), capture_output=True,
+                       env={**os.environ, "TT_SIFRE": anahtar})
+    if r.returncode or not r.stdout.strip():
+        raise Hata(f"TikTok token dosyası {'çözülemedi' if coz else 'şifrelenemedi'}")
+    return r.stdout.decode().strip()
+
+
+def tiktok_kodu(ortam):
+    """Yeni izin kodu: workflow_dispatch girdisi tiktok_kod (olay dosyasından okunur, env'e konmaz: public logda
+    görünmez) ya da TIKTOK_KOD. Yönlenilen adresin tamamı ya da yalnız code değeri olabilir."""
+    girdi = ortam.get("TIKTOK_KOD") or ""
+    if not girdi and ortam.get("GITHUB_EVENT_PATH"):
+        try:
+            olay = json.loads(Path(ortam["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+            girdi = (olay.get("inputs") or {}).get("tiktok_kod") or ""
+        except (OSError, ValueError, AttributeError):
+            girdi = ""
+    girdi = girdi.strip()
+    if "code=" in girdi:
+        return urllib.parse.parse_qs(urllib.parse.urlsplit(girdi).query).get("code", [""])[0]
+    return urllib.parse.unquote(girdi)
+
+
+def tiktok_token(client_key, client_secret, izin):
+    govde = urllib.parse.urlencode({"client_key": client_key, "client_secret": client_secret, **izin}).encode()
     r = urllib.request.Request(f"{TIKTOK}/oauth/token/", data=govde,
                                headers={"Content-Type": "application/x-www-form-urlencoded"})
     y = json.loads(ac(r, "TikTok token"))
@@ -396,14 +426,29 @@ def tiktok_videolar(token):
     raise Hata("TikTok video listesi 100 sayfada bitmedi")
 
 
-def tiktok_topla(ortam, bugun, notlar):
-    adlar = ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN")
-    eksik = [a for a in adlar if not ortam.get(a)]
+def tiktok_topla(ortam, bugun, notlar, cikti_koku):
+    """Token kaynağı sırası: TIKTOK_KOD (yeni izin) > dünkü tiktok.enc > TIKTOK_REFRESH_TOKEN secret'ı."""
+    eksik = [a for a in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET") if not ortam.get(a)]
+    dosya, kod = cikti_koku / "onceki" / TIKTOK_DOSYA, tiktok_kodu(ortam)
+    if not eksik and not (kod or dosya.is_file() or ortam.get("TIKTOK_REFRESH_TOKEN")):
+        eksik = ["TIKTOK_REFRESH_TOKEN"]
     if eksik:
         notlar.append(f"atlandı TikTok: secret yok ({', '.join(eksik)})")
         return None
+    anahtar, sir = ortam["TIKTOK_CLIENT_KEY"], ortam["TIKTOK_CLIENT_SECRET"]
     try:
-        t = tiktok_token(*(ortam[a] for a in adlar))
+        if kod:
+            izin = {"grant_type": "authorization_code", "code": kod,
+                    "redirect_uri": TIKTOK_DONUS}
+        else:
+            yenile = tiktok_sifre(dosya.read_text(encoding="ascii"), sir, coz=True) if dosya.is_file() \
+                else ortam["TIKTOK_REFRESH_TOKEN"]
+            izin = {"grant_type": "refresh_token", "refresh_token": yenile}
+        t = tiktok_token(anahtar, sir, izin)
+        if t.get("refresh_token"):  # API çağrıları düşse de yeni token kaybolmasın
+            (cikti_koku / "magaza").mkdir(parents=True, exist_ok=True)
+            (cikti_koku / "magaza" / TIKTOK_DOSYA).write_text(tiktok_sifre(t["refresh_token"], sir) + "\n",
+                                                              encoding="ascii")
         token, omur = t["access_token"], t.get("refresh_expires_in")
         hesap = tiktok_api("user/info/?fields=display_name,follower_count,likes_count,video_count", token)["user"]
         return {"hesap": hesap, "videolar": tiktok_videolar(token),
@@ -567,7 +612,7 @@ def calistir(ortam, veri_koku, cikti_koku, bugun):
     ads = ads_topla(ortam, gunler, bugun, notlar)
     meta = meta_harcama(veri_koku / "reklam" / "son.txt")
 
-    tiktok = tiktok_topla(ortam, bugun, notlar)
+    tiktok = tiktok_topla(ortam, bugun, notlar, cikti_koku)
     onceki = onceki_tiktok(cikti_koku / "onceki" / f"{(bugun - timedelta(days=1)).isoformat()}.json", notlar)
 
     klasor = cikti_koku / "magaza"
