@@ -37,9 +37,10 @@ def depo(ortam):
 def getir(ortam, hedef):
     ad = f"{datetime.now(timezone.utc).date() - timedelta(days=1)}.json"
     with depo(ortam) as (klon, _):
-        if (klon / "magaza" / ad).is_file():
-            (hedef / "onceki").mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(klon / "magaza" / ad, hedef / "onceki" / ad)
+        for dosya in (ad, "tiktok.enc"):  # tiktok.enc: şifreli son refresh token (magaza.py)
+            if (klon / "magaza" / dosya).is_file():
+                (hedef / "onceki").mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(klon / "magaza" / dosya, hedef / "onceki" / dosya)
 
 
 def kaydet(ortam, kaynak):

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 14 * * *" # 17:17 TR; Apple önceki günün satış raporunu ~13:00 UTC'de yayımlar
   workflow_dispatch:
+    inputs:
+      tiktok_kod:
+        description: "Yeni TikTok izni: yönlenilen adres (tek kullanımlık code); boş = normal koşu"
+        required: false
+        default: ""
 permissions:
   contents: read
 concurrency:
