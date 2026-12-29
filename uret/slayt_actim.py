@@ -1,5 +1,6 @@
 """TikTok "…açtım, bana bunu söyledi" formatı (en iyi gönderi: 7.347 izlenme). Gerçek iPhone ekran görüntüleriyle 3 slayt.
 Kullanım: python -X utf8 -I slayt_actim.py  (çıktı: medya/instagram/actim-<ad>/1..3.png, kontak.png).
+İkinci sürüm (--tek): izleyici ~1,2 slayt görüyordu (29 Ara, 79 izlenme); ayet ekranı 1. slayta, 2 slayt.
 Ekranlar Owner'ın 21 Kas iPhone görüntüleri (hal-kaynaklar/ekran); ayet ve meal uygulamanın kendi ekranından, metin eklenmez."""
 import subprocess, sys, tempfile
 from pathlib import Path
@@ -37,6 +38,15 @@ def slaytlar(hook, ekran, secim):
     ]
 
 
+def slaytlar_tek(hook, ekran):
+    return [
+        plain() + f'<div class="c"><div class="h" style="font-size:92px">{v.e(hook)}</div>'
+                  f'<div class="h" style="font-size:64px;margin-top:14px;color:{GOLD}">HÂL\'i açtım, bana <em>bunu</em> söyledi:</div></div>'
+                  + tel(ekran, 560),
+        slaytlar(hook, ekran, ekran)[2],
+    ]
+
+
 def render(body, png, tmp, i, n):
     f = tmp / f"s{i}.html"
     f.write_text(f'<!doctype html><html lang="tr"><meta charset="utf-8"><style>{CSS2}</style>'
@@ -47,10 +57,11 @@ def render(body, png, tmp, i, n):
 
 
 if __name__ == "__main__":
+    tek = "--tek" in sys.argv
     for ad, hook, ekran, secim in SETLER:
-        out = v.ROOT / "medya" / "instagram" / f"actim-{ad}"
+        out = v.ROOT / "medya" / "instagram" / f"actim-{ad}{'-tek' if tek else ''}"
         out.mkdir(parents=True, exist_ok=True)
-        s = slaytlar(hook, ekran, secim)
+        s = slaytlar_tek(hook, ekran) if tek else slaytlar(hook, ekran, secim)
         with tempfile.TemporaryDirectory() as d:
             for i, body in enumerate(s, 1):
                 render(body, out / f"{i}.png", Path(d), i, len(s))
