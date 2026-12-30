@@ -1,3 +1,6 @@
+2026-12-30 · Rapor 29 Ara 11:33Z (yeni rapor yok, 33 takipçi): 7g erişim 3, 1 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (122 erişim/0 kaydet), 21 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 30 Ara-1 Oca kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
+CEO: paket gerekli: 30 Ara-1 Oca 13:00/21:00 Reels. OWNER: erişim 3'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
 2026-12-29 · Rapor 28 Ara'dan beri aynı (yeni rapor yok, 33 takipçi): 7g erişim 3, 1 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (122 erişim/0 kaydet), 20 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 29-31 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
 CEO: paket gerekli: 29-31 Ara 13:00/21:00 Reels. OWNER: erişim 3'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
@@ -55,6 +58,3 @@ CEO: paket gerekli: 12-14 Ara 13:00/21:00 Reels. OWNER: erişim düşüşü sür
 2026-12-11 · Rapor 10 Ara 18:50Z: 34 takipçi, 7g erişim 4.399, 11 profil ziyareti; son 3 günde en iyi Reels pencere-1 (8 Ara, 5 kaydet+0 paylaşım/972); 9 Ara Reels'i 121 erişim. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: 11 Ara 11:00 hikâye pencere-1 eklendi; 12-13 Ara boş. Denetim: 3 ONAY / 0 RET (hikâye, 11-13 Ara kuyruğu, plan).
 CEO: paket gerekli: 11 Ara 13:00/21:00 (Cuma 09:00 özel dahil), 12-13 Ara Reels. OWNER: erişim 7g 7.958 → 4.399 düştü, 9 Ara Reels'i 121 erişimde kaldı; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
-2026-12-10 · Rapor 9 Ara 17:17Z: 34 takipçi, 7g erişim 7.958, 21 profil ziyareti; son Reels 8 Ara 18:10 pencere-1 %0,52 (5 kaydet+0 paylaşım/957). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti. 9-10 Ara kuyruğu --kuru geçti.
-Değişiklik: yok. Denetim: 3 ONAY / 0 RET (2 kuyruk + plan; videolar izlenemedi, yalnız dosya/--kuru kontrolü).
-CEO: paket gerekli: 10 Ara 13:00/21:00, 11 Ara (Cuma 09:00 özel dahil) ve 12 Ara Reels; 11 Ara 11:00 hikâye için dünkü Reels yok. OWNER: gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
