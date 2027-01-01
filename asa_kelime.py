@@ -1,5 +1,5 @@
-"""Apple Ads anahtar kelime yönetimi (elle tetiklenir). Kullanım: python -X utf8 -I asa_kelime.py
-Ortam: ASA_* secret'ları; KAMPANYA (ad), DURDUR ve EKLE (virgülle kelime listesi), ESLESME (EXACT/BROAD), UYGULA=1.
+"""Apple Ads anahtar kelime yönetimi (elle tetiklenir). Elle tetiklenir (asa.yml).
+Çalıştırma: python -X utf8 -E -s (-I yerel importu bozar). Ortam: ASA_* secret'ları; KAMPANYA (ad), DURDUR ve EKLE (virgülle kelime listesi), ESLESME (EXACT/BROAD), UYGULA=1.
 UYGULA yoksa yalnız plan yazılır. Loga harcama/teklif yazılmaz (repo public); yalnız kelime ve durum."""
 import json, os, sys
 
@@ -49,22 +49,27 @@ def main():
     hedef = [k for k in mevcut if k["text"].casefold() in {d.casefold() for d in durdur} and k["status"] != "PAUSED"]
     yeni = [e for e in ekle if e.casefold() not in adlar]
     # Yeni kelimeye teklif: etkin kelimelerin en düşük teklifi (harcamayı artırmaz; günlük bütçe kampanyada)
-    teklifler = [k["bid"] for k in mevcut if k.get("bid") and k["status"] == "ACTIVE"]
+    teklifler = [k["bid"] for k in mevcut if k.get("bid") and k["status"] in ("ENABLED", "ACTIVE")]
     teklif = min(teklifler, key=lambda b: float(b["amount"])) if teklifler else None
     print("durdurulacak:", ", ".join(k["text"] for k in hedef) or "-")
     print(f"eklenecek [{eslesme}]:", ", ".join(yeni) or "-", "| zaten var:", ", ".join(set(ekle) - set(yeni)) or "-")
+    if yeni and not teklif:
+        raise Hata("etkin kelimede teklif yok; grup varsayılanı daha yüksek olabileceği için ekleme yapılmaz")
     if not uygula:
         print("kuru koşu: UYGULA=1 değil, değişiklik yok")
         return
+    basarili = True
     if hedef:
         ok = toplu(token, hesap, "bulk-update", [{"id": k["id"], "status": "PAUSED"} for k in hedef])
         print("durduruldu:", ok)
+        basarili = all(ok)
     if yeni:
-        veri = [{"adGroupId": gid, "text": e, "matchType": eslesme, **({"bid": teklif} if teklif else {})} for e in yeni]
-        ok = toplu(token, hesap, "bulk-create", veri)
+        ok = toplu(token, hesap, "bulk-create", [{"adGroupId": gid, "text": e, "matchType": eslesme, "bid": teklif}
+                                                 for e in yeni])
         print("eklendi:", ok)
-        if not all(ok):
-            sys.exit(1)
+        basarili = basarili and all(ok)
+    if not basarili:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

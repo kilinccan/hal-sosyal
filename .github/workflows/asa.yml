@@ -39,7 +39,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: kelimeleri güncelle
-        run: python -X utf8 -I asa_kelime.py
+        run: python -X utf8 -E -s asa_kelime.py # -I yerel magaza importunu bozar
         env:
           KAMPANYA: R-arama
           DURDUR: ${{ inputs.durdur }}
