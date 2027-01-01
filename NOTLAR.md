@@ -1,3 +1,6 @@
+2027-01-01 · Rapor 31 Ara 11:30Z (yeni rapor yok, 33 takipçi): 7g erişim 4, 1 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (122 erişim/0 kaydet), 23 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
+Değişiklik: yok; 1-3 Oca kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (kuyruk, plan).
+CEO: paket gerekli: 1-3 Oca 13:00/21:00 Reels. OWNER: erişim 4'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
 2026-12-31 · Rapor 30 Ara 11:12Z (33 takipçi): 7g erişim 4, 1 profil ziyareti, 0 etkileşen hesap; son Reels 9 Ara (122 erişim/0 kaydet), 22 gündür Reels yok. Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 31 Ara-2 Oca kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 3 ONAY / 0 RET (kuyruk, plan, çalışma ağacı).
 CEO: paket gerekli: 31 Ara-2 Oca 13:00/21:00 Reels. OWNER: erişim 4'te, Reels yayını 9 Ara'dan beri yok; Hesap Durumu'nu ve paylaşım tokenini kontrol et. Bütçe dolu, yeni reklam eklenmedi.
@@ -55,6 +58,3 @@ CEO: paket gerekli: 14-16 Ara 13:00/21:00 Reels. OWNER: erişim 1.105'e çöktü
 2026-12-13 · Rapor 12 Ara 18:52Z: 34 takipçi, 7g erişim 1.652 (3.455'ten düştü), 5 profil ziyareti; son 3 günde Reels yok (son 9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
 Değişiklik: yok; 13-15 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (13-15 Ara boş + plan).
 CEO: paket gerekli: 13-15 Ara 13:00/21:00 Reels. OWNER: erişim 1.652'ye çöktü, Reels yayını 9 Ara'dan beri yok; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
-2026-12-12 · Rapor 11 Ara 20:02Z: 34 takipçi, 7g erişim 3.455 (4.399'dan düştü), 8 profil ziyareti; son 3 günde uygun Reels yok (9 Ara 121 erişim/0 kaydet). Reklam: ay 307,38/500 TL, plan tümü 'durdur', yeni reklam yok, --kuru geçti.
-Değişiklik: yok; 12-14 Ara kuyruğu boş (v4 paketi/hikâye adayı yok). Denetim: 2 ONAY / 0 RET (11 Ara hikâye + plan; 12-14 Ara boş).
-CEO: paket gerekli: 12-14 Ara 13:00/21:00 Reels. OWNER: erişim düşüşü sürüyor (3.455), Reels yayını kesintide; gerçek kalan bütçe ~8 TL, yeni reklam eklenmedi.
